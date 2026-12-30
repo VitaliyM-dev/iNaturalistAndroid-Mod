@@ -139,7 +139,7 @@ public class ProjectDetails extends AppCompatActivity implements AppBarLayout.On
 
         final Intent intent = getIntent();
         mApp = (INaturalistApp)getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.project_details);
 
@@ -365,7 +365,7 @@ public class ProjectDetails extends AppCompatActivity implements AppBarLayout.On
                 TextView tabNameText = (TextView) tab.getCustomView().findViewById(R.id.tab_name);
 
                 tabNameText.setTypeface(null, Typeface.BOLD);
-                tabNameText.setTextColor(Color.parseColor("#000000"));
+                tabNameText.setTextColor(getResources().getColor(R.color.content_000000));
 
                 mViewPager.setCurrentItem(tab.getPosition());
             }
@@ -376,7 +376,7 @@ public class ProjectDetails extends AppCompatActivity implements AppBarLayout.On
                 TextView tabNameText = (TextView) tabView.findViewById(R.id.tab_name);
 
                 tabNameText.setTypeface(null, Typeface.NORMAL);
-                tabNameText.setTextColor(Color.parseColor("#ACACAC"));
+                tabNameText.setTextColor(getResources().getColor(R.color.content_acacac));
             }
 
             @Override

@@ -3,7 +3,7 @@
 <!-- Generated with http://android-holo-colors.com -->
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
    <style name="iNatActionBar" parent="@style/Widget.AppCompat.Light.ActionBar.Solid">
-       <item name="android:background">#ffffff</item>
+       <item name="android:background">@color/surface_ffffff</item>
        <item name="elevation">3dp</item>
    </style>
 

@@ -12,7 +12,7 @@
         <ScrollView
             android:layout_height="fill_parent"
             android:layout_width="fill_parent"
-            android:background="#ffffff"
+            android:background="@color/surface_ffffff"
             android:id="@+id/main_content"
             >
             <LinearLayout
@@ -27,8 +27,8 @@
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
                     android:text="Errors"
-                    android:background="#F3D4DB"
-                    android:textColor="#C8565F"
+                    android:background="@color/error_background"
+                    android:textColor="@color/error_text"
                     android:padding="10dp"
                     android:visibility="gone"
                     />
@@ -39,7 +39,7 @@
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
                     android:paddingBottom="8dp"
-                    android:background="#EDEDED"
+                    android:background="@color/surface_ededed"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content">
                     <ImageButton
@@ -75,7 +75,7 @@
 
                 <RelativeLayout
                     android:id="@+id/warning_multiple_photos"
-                    android:background="#F1F6E5"
+                    android:background="@color/tip_background"
                     android:layout_width="fill_parent"
                     android:paddingBottom="12dp"
                     android:layout_marginTop="0dp"
@@ -83,7 +83,7 @@
 
                     <RelativeLayout
                         android:layout_alignParentTop="true"
-                        android:background="#ffffff"
+                        android:background="@color/surface_ffffff"
                         android:layout_width="match_parent"
                         android:layout_height="10dp">
                         <View
@@ -169,7 +169,7 @@
                         android:layout_marginStart="16dp"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
-                        android:tint="#717171"
+                        android:tint="@color/content_717171"
                         android:contentDescription="@string/remove_identification"
                         />
 
@@ -208,7 +208,7 @@
 
                 <RelativeLayout
                     android:id="@+id/onboarding_species_name"
-                    android:background="#F1F6E5"
+                    android:background="@color/tip_background"
                     android:layout_width="fill_parent"
                     android:paddingBottom="12dp"
                     android:layout_marginTop="-15dp"
@@ -216,7 +216,7 @@
 
                     <RelativeLayout
                         android:layout_alignParentTop="true"
-                        android:background="#ffffff"
+                        android:background="@color/surface_ffffff"
                         android:layout_width="match_parent"
                         android:layout_height="10dp">
                         <View
@@ -274,7 +274,7 @@
                     android:layout_width="fill_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="64dp"
-                    android:background="#dfdfdf"
+                    android:background="@color/surface_dfdfdf"
                     />
 
 
@@ -294,7 +294,7 @@
                         android:layout_marginEnd="16dp"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:tint="#686868"
+                        android:tint="@color/content_686868"
                         android:labelFor="@id/description"
                         android:contentDescription="@string/notes"
                         />
@@ -318,7 +318,7 @@
                     android:layout_width="fill_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="64dp"
-                    android:background="#dfdfdf"
+                    android:background="@color/surface_dfdfdf"
                     />
 
                 <RelativeLayout
@@ -337,7 +337,7 @@
                         android:layout_marginEnd="16dp"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:tint="#686868"
+                        android:tint="@color/content_686868"
                         android:contentDescription="@string/date_observed"
                         />
 
@@ -375,7 +375,7 @@
                 <View
                     android:layout_width="fill_parent"
                     android:layout_height="1dp"
-                    android:background="#dfdfdf"
+                    android:background="@color/surface_dfdfdf"
                     android:layout_marginStart="64dp"
                     />
 
@@ -400,7 +400,7 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:src="@drawable/ic_location_on_black_24dp"
-                            android:tint="#686868"
+                            android:tint="@color/content_686868"
                             android:contentDescription="@string/location"
                             android:labelFor="@id/locationRefreshButton"
                             />
@@ -467,7 +467,7 @@
                                 android:layout_width="wrap_content"
                                 android:text="@string/coordinates_lat"
                                 android:textSize="12sp"
-                                android:textColor="#929292"
+                                android:textColor="@color/content_929292"
                                 android:layout_marginEnd="2dp"
                                 />
                             <TextView
@@ -476,7 +476,7 @@
                                 android:layout_width="wrap_content"
                                 android:text="12.34567890123"
                                 android:textSize="12sp"
-                                android:textColor="#929292"
+                                android:textColor="@color/content_929292"
                                 android:layout_marginEnd="4dp"
                                 android:maxWidth="80dp"
                                 android:ellipsize="end"
@@ -487,7 +487,7 @@
                                 android:layout_width="wrap_content"
                                 android:text="@string/coordinates_lon"
                                 android:textSize="12sp"
-                                android:textColor="#929292"
+                                android:textColor="@color/content_929292"
                                 android:layout_marginEnd="4dp"
                                 />
                             <TextView
@@ -495,7 +495,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_width="wrap_content"
                                 android:textSize="12sp"
-                                android:textColor="#929292"
+                                android:textColor="@color/content_929292"
                                 android:layout_marginEnd="4dp"
                                 android:text="12.34567890123"
                                 android:maxWidth="80dp"
@@ -508,7 +508,7 @@
                                 android:layout_width="wrap_content"
                                 android:text="@string/coordinates_acc"
                                 android:textSize="12sp"
-                                android:textColor="#929292"
+                                android:textColor="@color/content_929292"
                                 android:layout_marginEnd="2dp"
                                 />
                             <TextView
@@ -516,7 +516,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_width="wrap_content"
                                 android:textSize="12sp"
-                                android:textColor="#929292"
+                                android:textColor="@color/content_929292"
                                 android:text="34567890123"
                                 android:maxWidth="80dp"
                                 android:ellipsize="end"
@@ -530,7 +530,7 @@
                 <View
                     android:layout_width="fill_parent"
                     android:layout_height="1dp"
-                    android:background="#dfdfdf"
+                    android:background="@color/surface_dfdfdf"
                     android:layout_marginStart="64dp"
                     />
 
@@ -550,7 +550,7 @@
                         android:layout_marginEnd="16dp"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:tint="#686868"
+                        android:tint="@color/content_686868"
                         android:labelFor="@id/locationVisibility"
                         android:contentDescription="@string/location_visibility"
                         />
@@ -568,7 +568,7 @@
                             android:layout_width="wrap_content"
                             android:text="Location is open"
                             android:textSize="16sp"
-                            android:textColor="#000000"
+                            android:textColor="@color/content_000000"
                             />
                         <Spinner
                             android:id="@+id/geoprivacy"
@@ -582,7 +582,7 @@
                 <View
                     android:layout_width="fill_parent"
                     android:layout_height="1dp"
-                    android:background="#dfdfdf"
+                    android:background="@color/surface_dfdfdf"
                     android:layout_marginStart="64dp"
                     />
 
@@ -605,7 +605,7 @@
                         android:layout_marginEnd="16dp"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:tint="#686868"
+                        android:tint="@color/content_686868"
                         android:labelFor="@id/is_captive_checkbox"
                         />
 
@@ -618,7 +618,7 @@
                         android:layout_centerVertical="true"
                         android:layout_toEndOf="@id/is_captive_icon"
                         android:layout_toStartOf="@id/is_captive_checkbox"
-                        android:textColor="#000000"
+                        android:textColor="@color/content_000000"
                         android:labelFor="@id/is_captive_checkbox"
                         />
 
@@ -636,7 +636,7 @@
                 <View
                     android:layout_width="fill_parent"
                     android:layout_height="1dp"
-                    android:background="#dfdfdf"
+                    android:background="@color/surface_dfdfdf"
                     android:layout_marginStart="64dp"
                     />
 
@@ -656,7 +656,7 @@
                         android:layout_marginEnd="16dp"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:tint="#686868"
+                        android:tint="@color/content_686868"
                         android:contentDescription="@string/projects"
                         />
 
@@ -670,7 +670,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginEnd="8dp"
                         android:gravity="end"
-                        android:textColor="#000000"
+                        android:textColor="@color/content_000000"
                         />
 
 
@@ -689,7 +689,7 @@
                 <View
                     android:layout_width="fill_parent"
                     android:layout_height="1dp"
-                    android:background="#dfdfdf"
+                    android:background="@color/surface_dfdfdf"
                     android:layout_marginStart="64dp"
                     />
 
@@ -703,7 +703,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
-            android:backgroundTint="#EDEDED"
+            android:backgroundTint="@color/surface_ededed"
             app:fabCradleMargin="0dp"
             app:fabCradleVerticalOffset="0dp"
             app:fabCradleRoundedCornerRadius="0dp"
@@ -728,7 +728,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/microphone_white"
-                    android:tint="#6d6d6d"
+                    android:tint="@color/content_6d6d6d"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:contentDescription="@string/record_sound"

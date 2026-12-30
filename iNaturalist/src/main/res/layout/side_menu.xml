@@ -3,7 +3,7 @@
     android:layout_width="290dp"
     android:layout_height="match_parent"
     android:layout_gravity="start"
-    android:background="#fff3f3f3"
+    android:background="@color/surface_f3f3f3"
     >
 
     <RelativeLayout
@@ -146,7 +146,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            android:textColor="#000000"
+            android:textColor="@color/content_000000"
             android:layout_marginStart="30dp"
             android:text="@string/new_observation"/>
     </LinearLayout>
@@ -156,13 +156,13 @@
     <ScrollView
         android:layout_below="@id/menu_header"
         android:layout_above="@id/menu_add_obs"
-        android:background="#ffffff"
+        android:background="@color/surface_ffffff"
         android:fadeScrollbars="false"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
         <LinearLayout
             android:id="@+id/menu_items"
-            android:background="#ffffff"
+            android:background="@color/surface_ffffff"
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -190,7 +190,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_marginStart="30dp"
                     android:text="@string/explore"/>
             </LinearLayout>
@@ -218,7 +218,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_marginStart="30dp"
                     android:text="@string/projects"/>
             </LinearLayout>
@@ -245,7 +245,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_marginStart="30dp"
                     android:text="@string/guides"/>
             </LinearLayout>
@@ -272,7 +272,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_marginStart="30dp"
                     android:text="@string/activity"/>
 
@@ -313,7 +313,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_marginStart="30dp"
                     android:text="@string/messages"/>
 
@@ -353,14 +353,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_marginStart="30dp"
                     android:text="@string/missions"/>
             </LinearLayout>
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1sp"
-                android:background="#dbdbdb" />
+                android:background="@color/surface_dbdbdb" />
 
              <LinearLayout
                 android:id="@+id/menu_edit_profile"
@@ -385,7 +385,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_marginStart="30dp"
                     android:text="@string/edit_profile"/>
             </LinearLayout>
@@ -414,7 +414,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_marginStart="30dp"
                     android:text="@string/settings"/>
             </LinearLayout>
@@ -436,14 +436,14 @@
                     android:layout_marginStart="-2dp"
                     android:scaleType="fitXY"
                     android:src="@drawable/ic_notification"
-                    android:tint="#000000"
+                    android:tint="@color/content_000000"
                     android:importantForAccessibility="no"
                     />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_marginStart="22dp"
                     android:text="@string/about_this_app"/>
             </LinearLayout>
@@ -472,7 +472,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_marginStart="30dp"
                     android:text="@string/help"/>
             </LinearLayout>

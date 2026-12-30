@@ -3,13 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical" android:layout_width="match_parent"
-    android:background="#EEEEEE"
+    android:background="@color/surface_eeeeee"
     android:layout_height="match_parent">
 
     <RelativeLayout
         android:paddingStart="20dp"
         android:paddingEnd="13dp"
-        android:background="#ffffff"
+        android:background="@color/surface_ffffff"
         android:layout_width="match_parent"
         android:layout_height="161dp">
 
@@ -68,7 +68,7 @@
         android:layout_height="wrap_content">
 
         <LinearLayout
-            android:background="#EEEEEE"
+            android:background="@color/surface_eeeeee"
             android:orientation="vertical"
             android:paddingTop="13dp"
             android:layout_width="match_parent"
@@ -80,7 +80,7 @@
                 android:layout_marginEnd="8dp"
                 android:layout_marginBottom="8dp"
                 android:layout_width="match_parent"
-                android:background="#ffffff"
+                android:background="@color/surface_ffffff"
                 android:elevation="3dp"
                 android:layout_height="48dp">
 
@@ -89,7 +89,7 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/ic_search_black_24dp"
-                    android:tint="#7A7A7A"
+                    android:tint="@color/content_7a7a7a"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="19dp"
@@ -103,7 +103,7 @@
                     android:layout_marginStart="9dp"
                     android:text="@string/species_search"
                     android:textSize="14sp"
-                    android:textColor="#61000000"
+                    android:textColor="@color/content_61000000"
                     android:layout_centerVertical="true"
                     />
 
@@ -121,7 +121,7 @@
             <TextView
                 android:id="@+id/no_network"
                 android:textSize="14sp"
-                android:textColor="#8B000000"
+                android:textColor="@color/content_8b000000"
                 android:text="@string/internet_connection_seems_to_be_offline"
                 android:layout_marginStart="17dp"
                 android:layout_marginEnd="17dp"
@@ -139,7 +139,7 @@
                 <TextView
                     android:id="@+id/common_ancestor_description"
                     android:textSize="14sp"
-                    android:textColor="#8B000000"
+                    android:textColor="@color/content_8b000000"
                     android:text="@string/pretty_sure_rank"
                     android:layout_marginStart="17dp"
                     android:layout_marginEnd="17dp"
@@ -196,7 +196,7 @@
                             android:id="@+id/suggestions_description"
                             android:layout_centerVertical="true"
                             android:textSize="14sp"
-                            android:textColor="#8B000000"
+                            android:textColor="@color/content_8b000000"
                             android:text="@string/were_not_confident_enough"
                             android:layout_marginStart="17dp"
                             android:layout_marginEnd="17dp"
@@ -258,7 +258,7 @@
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
                                 android:src="@drawable/baseline_close_black_24"
-                                android:tint="#797a7b"
+                                android:tint="@color/content_797a7b"
                                 android:visibility="visible"
                                 android:contentDescription="@string/remove_filters" />
                             <TextView
@@ -357,7 +357,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="14sp"
-                    android:textColor="#BBBBBB"
+                    android:textColor="@color/content_bbbbbb"
                     android:layout_marginBottom="20dp"
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"

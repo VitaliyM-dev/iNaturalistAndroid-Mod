@@ -14,7 +14,7 @@
         app:tabIndicatorColor="@color/inatapptheme_color"
         app:tabPaddingStart="0dp"
         app:tabPaddingEnd="0dp"
-        android:background="#ffffff"
+        android:background="@color/surface_ffffff"
         android:layout_alignParentTop="true"
         android:elevation="3dp"
         />

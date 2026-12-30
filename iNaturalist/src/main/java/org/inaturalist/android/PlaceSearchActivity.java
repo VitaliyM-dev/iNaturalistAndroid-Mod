@@ -89,7 +89,7 @@ public class PlaceSearchActivity extends AppCompatActivity {
         mHelper = new ActivityHelper(this);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.place_search);
 
@@ -124,8 +124,8 @@ public class PlaceSearchActivity extends AppCompatActivity {
 
                 final String query = s.toString();
 
-                mLocationEditText.setTextColor(Color.parseColor("#000000"));
-                mLocationIcon.setColorFilter(Color.parseColor("#646464"));
+                mLocationEditText.setTextColor(getResources().getColor(R.color.content_000000));
+                mLocationIcon.setColorFilter(getResources().getColor(R.color.content_646464));
 
                 mClearLocation.setVisibility(query.length() > 0 ? View.VISIBLE : View.GONE);
 
@@ -249,8 +249,8 @@ public class PlaceSearchActivity extends AppCompatActivity {
             // Refresh location search field
             if (mLastSearch.length() > 0) {
                 mLocationEditText.setText(mLastSearch);
-                mLocationEditText.setTextColor(Color.parseColor("#000000"));
-                mLocationIcon.setColorFilter(Color.parseColor("#646464"));
+                mLocationEditText.setTextColor(getResources().getColor(R.color.content_000000));
+                mLocationIcon.setColorFilter(getResources().getColor(R.color.content_646464));
                 mClearLocation.setVisibility(View.GONE);
             } else {
                 // No location at all (global search)

@@ -68,7 +68,7 @@ public class ProjectNews extends BaseFragmentActivity {
         final Intent intent = getIntent();
 
         mApp = (INaturalistApp)getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.project_news);
 

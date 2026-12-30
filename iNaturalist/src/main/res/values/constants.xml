@@ -2,6 +2,19 @@
 <resources>
 	<!-- Resources that should not be translated / renamed -->
 	<string name="app_title">iNaturalist mod</string>
+    <!-- Theme setting - same order as theme_names, and same values as INaturalistApp.THEME_* -->
+    <string-array name="theme_values">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+    </string-array>
+
+    <string-array name="theme_names">
+        <item>@string/theme_system</item>
+        <item>@string/theme_light</item>
+        <item>@string/theme_dark</item>
+    </string-array>
+
     <string-array name="default_obs_action_values">
         <item>show_options</item>
         <item>take_photo</item>

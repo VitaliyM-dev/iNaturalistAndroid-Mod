@@ -1,5 +1,6 @@
 package org.inaturalist.android;
 
+import androidx.core.content.ContextCompat;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -245,7 +246,7 @@ public class CommentsIdsAdapter extends ArrayAdapter<BetterJSONObject> implement
                         .load(userIconUrl)
                         .fit()
                         .centerCrop()
-                        .placeholder(R.drawable.ic_account_circle_black_24dp)
+                        .placeholder(ContextCompat.getDrawable(mContext, R.drawable.ic_account_circle_black_24dp))
                         .transform(new UserActivitiesAdapter.CircleTransform())
                         .into(userPic, new Callback() {
                             @Override

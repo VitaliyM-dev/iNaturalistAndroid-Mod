@@ -33,6 +33,14 @@
         android:entryValues="@array/default_obs_action_values"
         />
 
+    <ListPreference
+        android:layout="@layout/custom_preference"
+        android:key="theme"
+        android:title="@string/theme"
+        android:entries="@array/theme_names"
+        android:entryValues="@array/theme_values"
+        />
+
     <CheckBoxPreference
         android:layout="@layout/custom_preference"
         android:defaultValue="false"

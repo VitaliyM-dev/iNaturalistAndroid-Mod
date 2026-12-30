@@ -72,7 +72,7 @@ public class OnboardingActivity extends AppCompatActivity implements SignInTask.
 
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.onboarding);
 

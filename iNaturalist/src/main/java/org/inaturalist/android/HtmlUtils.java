@@ -36,6 +36,9 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import androidx.annotation.ColorRes;
+import androidx.core.content.ContextCompat;
+
 import io.noties.markwon.Markwon;
 import io.noties.markwon.ext.strikethrough.StrikethroughPlugin;
 import io.noties.markwon.ext.tables.TablePlugin;
@@ -46,6 +49,11 @@ import io.noties.markwon.linkify.LinkifyPlugin;
 
 public class HtmlUtils {
     private static final String TAG = "HtmlUtils";
+
+    /** Returns a color resource as a CSS color (for HTML that's shown inside a WebView) */
+    public static String cssColor(Context context, @ColorRes int color) {
+        return String.format("#%06X", ContextCompat.getColor(context, color) & 0xFFFFFF);
+    }
 
     public static void fromHtml(TextView textView, String html) {
         fromHtml(textView, html, true);

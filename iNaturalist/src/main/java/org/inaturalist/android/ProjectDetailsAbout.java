@@ -35,7 +35,7 @@ public class ProjectDetailsAbout extends AppCompatActivity {
 
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.project_details_about);
 

@@ -2,7 +2,7 @@
 <resources>
     <style name="EditTextiNatAppTheme" parent="android:Widget.EditText">
         <item name="android:background">@drawable/inatapptheme_edit_text_holo_light</item>
-        <item name="android:textColor">#000000</item>
+        <item name="android:textColor">@color/content_000000</item>
     </style>
 
     <style name="CheckBoxiNatAppTheme" parent="android:Widget.CompoundButton.CheckBox">
@@ -17,7 +17,7 @@
         <item name="android:background">@drawable/inatapptheme_btn_default_holo_light</item>
         <item name="android:minHeight">48dip</item>
         <item name="android:minWidth">64dip</item>
-        <item name="android:textColor">#000000</item>
+        <item name="android:textColor">@color/content_000000</item>
     </style>
 
     <style name="ImageButtoniNatAppTheme" parent="android:Widget.ImageButton">
@@ -43,7 +43,7 @@
     </style>
 
     <style name="TabTextiNatAppTheme">
-        <item name="android:textColor">#000000</item>
+        <item name="android:textColor">@color/content_000000</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:ellipsize">marquee</item>
@@ -66,7 +66,7 @@
     <style name="ToggleiNatAppTheme" parent="android:Widget.Button.Toggle">
         <item name="android:background">@drawable/inatapptheme_btn_toggle_holo_light</item>
         <item name="android:minHeight">48dip</item>
-        <item name="android:textColor">#000000</item>
+        <item name="android:textColor">@color/content_000000</item>
     </style>
 
     <style name="ListViewiNatAppTheme" parent="android:Widget.ListView">
@@ -78,7 +78,7 @@
     </style>
 
     <style name="SpinnerItemiNatAppTheme" parent="android:TextAppearance.Widget.TextView.SpinnerItem">
-        <item name="android:textColor">#000000</item>
+        <item name="android:textColor">@color/content_000000</item>
     </style>
 
 </resources>

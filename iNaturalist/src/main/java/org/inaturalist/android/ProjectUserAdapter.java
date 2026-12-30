@@ -1,6 +1,7 @@
 package org.inaturalist.android;
 
 
+import androidx.core.content.ContextCompat;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
@@ -80,7 +81,7 @@ class ProjectUserAdapter extends ArrayAdapter<String> {
                 }
                 Picasso.with(mContext).
                         load(iconUrl).
-                        placeholder(R.drawable.ic_account_circle_black_24dp).
+                        placeholder(ContextCompat.getDrawable(mContext, R.drawable.ic_account_circle_black_24dp)).
                         fit().
                         centerCrop().
                         transform(new UserActivitiesAdapter.CircleTransform()).

@@ -417,7 +417,7 @@ public class ObservationListActivity extends BaseFragmentActivity implements INo
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         mApp = (INaturalistApp)getApplication();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.observation_list);
 
@@ -1772,7 +1772,7 @@ public class ObservationListActivity extends BaseFragmentActivity implements INo
                 TextView tabNameText = tabView.findViewById(R.id.tab_name);
                 if (tabNameText == null) return;
 
-                tabNameText.setTextColor(Color.parseColor("#000000"));
+                tabNameText.setTextColor(getResources().getColor(R.color.content_000000));
 
                 mViewPager.setCurrentItem(tab.getPosition());
             }
@@ -1785,7 +1785,7 @@ public class ObservationListActivity extends BaseFragmentActivity implements INo
                 if (tabNameText == null) return;
 
                 tabNameText.setTypeface(null, Typeface.NORMAL);
-                tabNameText.setTextColor(Color.parseColor("#ACACAC"));
+                tabNameText.setTextColor(getResources().getColor(R.color.content_acacac));
             }
 
             @Override
@@ -2074,11 +2074,13 @@ public class ObservationListActivity extends BaseFragmentActivity implements INo
                 "<style type=\"text/css\"> " +
                 "body {" +
                 "line-height: 22pt;" +
+                "color: " + HtmlUtils.cssColor(this, R.color.content_000000) + ";" +
                 "margin: 0;" +
                 "padding: 0;" +
                 "font-family: \"Roboto Light\", \"HelveticaNeue-UltraLight\", \"Segoe UI\", sans-serif;" +
                 "font-size: medium;" +
                 "} " +
+                "a { color: " + HtmlUtils.cssColor(this, R.color.web_link) + "; } " +
                 "div {max-width: 100%;} " +
                 "figure { padding: 0; margin: 0; } " +
                 "img { padding-top: 4; padding-bottom: 4; max-width: 100%; } " +

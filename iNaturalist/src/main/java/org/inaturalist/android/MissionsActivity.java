@@ -38,16 +38,16 @@ import java.util.ArrayList;
 public class MissionsActivity extends BaseFragmentActivity {
     // Each category is comprised of: Name (string resource), Icon (drawable resource), Background color, taxon ID
     private final static int[][] CATEGORIES = {
-            { R.string.plants, R.drawable.ic_taxa_plants, Color.parseColor("#F1F8EA"), 47126 },
-            { R.string.mammals, R.drawable.ic_taxa_mammals, Color.parseColor("#E9F0FB"), 40151 },
-            { R.string.insects, R.drawable.ic_taxa_insects, Color.parseColor("#FDEAE6"), 47158 },
-            { R.string.reptiles, R.drawable.ic_taxa_reptiles, Color.parseColor("#E9F0FB"), 26036 },
-            { R.string.fish, R.drawable.ic_taxa_fish, Color.parseColor("#E9F0FB"), 47178 },
-            { R.string.mollusks, R.drawable.ic_taxa_mollusks, Color.parseColor("#FDEAE6"), 47115 },
-            { R.string.amphibians, R.drawable.ic_taxa_amphibians, Color.parseColor("#E9F0FB"), 20978 },
-            { R.string.fungi, R.drawable.ic_taxa_fungi, Color.parseColor("#FDEAE6"), 47170 },
-            { R.string.birds, R.drawable.ic_taxa_birds, Color.parseColor("#E9F0FB"), 3 },
-            { R.string.arachnids, R.drawable.ic_taxa_arachnids, Color.parseColor("#FDEAE6"), 47119 }
+            { R.string.plants, R.drawable.ic_taxa_plants, R.color.mission_category_green, 47126 },
+            { R.string.mammals, R.drawable.ic_taxa_mammals, R.color.mission_category_blue, 40151 },
+            { R.string.insects, R.drawable.ic_taxa_insects, R.color.mission_category_red, 47158 },
+            { R.string.reptiles, R.drawable.ic_taxa_reptiles, R.color.mission_category_blue, 26036 },
+            { R.string.fish, R.drawable.ic_taxa_fish, R.color.mission_category_blue, 47178 },
+            { R.string.mollusks, R.drawable.ic_taxa_mollusks, R.color.mission_category_red, 47115 },
+            { R.string.amphibians, R.drawable.ic_taxa_amphibians, R.color.mission_category_blue, 20978 },
+            { R.string.fungi, R.drawable.ic_taxa_fungi, R.color.mission_category_red, 47170 },
+            { R.string.birds, R.drawable.ic_taxa_birds, R.color.mission_category_blue, 3 },
+            { R.string.arachnids, R.drawable.ic_taxa_arachnids, R.color.mission_category_red, 47119 }
     };
 
     private static final int MISSION_ONBOARDING_REQUEST_CODE = 0x1000;
@@ -81,7 +81,7 @@ public class MissionsActivity extends BaseFragmentActivity {
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         mApp = (INaturalistApp)getApplication();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
         setContentView(R.layout.missions);
 	    onDrawerCreate(savedInstanceState);
 
@@ -168,7 +168,7 @@ public class MissionsActivity extends BaseFragmentActivity {
             categoryIcon.setImageResource(mCategories[position][1]);
             categoryName.setText(mCategories[position][0]);
 
-            view.setBackgroundColor(mCategories[position][2]);
+            view.setBackgroundResource(mCategories[position][2]);
 
             view.setMinimumHeight(mGrid.getColumnWidth());
 

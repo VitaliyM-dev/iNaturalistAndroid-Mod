@@ -126,7 +126,7 @@ public class ExploreSearchActivity extends AppCompatActivity {
         }
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         ViewDataBinding binding = DataBindingUtil.inflate(getLayoutInflater(), R.layout.explore_search, null, false);
         setContentView(binding.getRoot());
@@ -186,11 +186,11 @@ public class ExploreSearchActivity extends AppCompatActivity {
                 if (s == mTaxonEditText.getEditableText()) {
                     searchType = SEARCH_TYPE_TAXON;
                     mTaxonIcon.setImageResource(R.drawable.ic_search_black_24dp);
-                    mTaxonIcon.setColorFilter(Color.parseColor("#646464"));
+                    mTaxonIcon.setColorFilter(getResources().getColor(R.color.content_646464));
                 } else {
                     searchType = SEARCH_TYPE_LOCATION;
-                    mLocationEditText.setTextColor(Color.parseColor("#000000"));
-                    mLocationIcon.setColorFilter(Color.parseColor("#646464"));
+                    mLocationEditText.setTextColor(getResources().getColor(R.color.content_000000));
+                    mLocationIcon.setColorFilter(getResources().getColor(R.color.content_646464));
                     mSearchFilters.isCurrentLocation = false;
                 }
 
@@ -380,13 +380,13 @@ public class ExploreSearchActivity extends AppCompatActivity {
             if ((mLastSearch.length() > 0) && (mActiveSearchType == SEARCH_TYPE_TAXON)) {
                 mTaxonEditText.setText(mLastSearch);
                 mTaxonIcon.setImageResource(R.drawable.ic_search_black_24dp);
-                mTaxonIcon.setColorFilter(Color.parseColor("#646464"));
+                mTaxonIcon.setColorFilter(getResources().getColor(R.color.content_646464));
                 mClearTaxon.setVisibility(View.GONE);
             } else if (mSearchFilters.taxon == null) {
                 // No taxon
                 mTaxonEditText.setText("");
                 mTaxonIcon.setImageResource(R.drawable.ic_search_black_24dp);
-                mTaxonIcon.setColorFilter(Color.parseColor("#646464"));
+                mTaxonIcon.setColorFilter(getResources().getColor(R.color.content_646464));
                 mClearTaxon.setVisibility(View.GONE);
             } else {
                 // Set taxon name + icon
@@ -400,7 +400,7 @@ public class ExploreSearchActivity extends AppCompatActivity {
                     Picasso.with(this).
                             load(mSearchFilters.taxon.optJSONObject("default_photo").optString("square_url")).
                             transform(new RoundedCornersTransformation(3, 0)).
-                            placeholder(TaxonUtils.observationIcon(mSearchFilters.taxon)).
+                            placeholder(ContextCompat.getDrawable(this, TaxonUtils.observationIcon(mSearchFilters.taxon))).
                             fit().
                             into(mTaxonIcon);
                 } else {
@@ -414,8 +414,8 @@ public class ExploreSearchActivity extends AppCompatActivity {
             // Refresh location search field
             if ((mLastSearch.length() > 0) && (mActiveSearchType == SEARCH_TYPE_LOCATION)) {
                 mLocationEditText.setText(mLastSearch);
-                mLocationEditText.setTextColor(Color.parseColor("#000000"));
-                mLocationIcon.setColorFilter(Color.parseColor("#646464"));
+                mLocationEditText.setTextColor(getResources().getColor(R.color.content_000000));
+                mLocationIcon.setColorFilter(getResources().getColor(R.color.content_646464));
                 mClearLocation.setVisibility(View.GONE);
              } else if (mSearchFilters.isCurrentLocation) {
                 // Current location

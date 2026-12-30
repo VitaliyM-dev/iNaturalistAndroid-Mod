@@ -1,5 +1,6 @@
 package org.inaturalist.android;
 
+import androidx.core.content.ContextCompat;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.content.Context;
@@ -206,7 +207,7 @@ public class ExploreFiltersActivity extends AppCompatActivity {
 
         mHelper = new ActivityHelper(this);
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         ViewDataBinding binding = DataBindingUtil.inflate(getLayoutInflater(), R.layout.explore_filters, null, false);
         setContentView(binding.getRoot());
@@ -1008,7 +1009,7 @@ public class ExploreFiltersActivity extends AppCompatActivity {
             mClearProject.setVisibility(View.GONE);
             mProjectName.setText("");
             mProjectPic.setImageResource(R.drawable.ic_work_black_24dp);
-            mProjectPic.setColorFilter(Color.parseColor("#5D5D5D"));
+            mProjectPic.setColorFilter(getResources().getColor(R.color.content_5d5d5d));
         } else {
             mClearProject.setVisibility(View.VISIBLE);
             BindingAdapterUtils.increaseTouch(mClearProject, 80);
@@ -1021,7 +1022,7 @@ public class ExploreFiltersActivity extends AppCompatActivity {
             } else {
                 Picasso.with(this).
                         load(iconUrl).
-                        placeholder(R.drawable.ic_work_black_24dp).
+                        placeholder(ContextCompat.getDrawable(this, R.drawable.ic_work_black_24dp)).
                         into(mProjectPic);
             }
         }
@@ -1036,7 +1037,7 @@ public class ExploreFiltersActivity extends AppCompatActivity {
             mClearUser.setVisibility(View.GONE);
             mUserName.setText("");
             mUserPic.setImageResource(R.drawable.ic_account_circle_black_48dp);
-            mUserPic.setColorFilter(Color.parseColor("#5D5D5D"));
+            mUserPic.setColorFilter(getResources().getColor(R.color.content_5d5d5d));
             mShowMyObservationsCheckbox.setChecked(false);
         } else {
             mClearUser.setVisibility(View.VISIBLE);
@@ -1050,7 +1051,7 @@ public class ExploreFiltersActivity extends AppCompatActivity {
             } else {
                 Picasso.with(this).
                         load(iconUrl).
-                        placeholder(R.drawable.ic_account_circle_black_48dp).
+                        placeholder(ContextCompat.getDrawable(this, R.drawable.ic_account_circle_black_48dp)).
                         fit().
                         centerCrop().
                         transform(new UserActivitiesAdapter.CircleTransform()).
@@ -1069,7 +1070,7 @@ public class ExploreFiltersActivity extends AppCompatActivity {
             mClearWithoutIdentUser.setVisibility(View.GONE);
             mWithoutIdentUserName.setText("");
             mWithoutIdentUserPic.setImageResource(R.drawable.ic_account_circle_black_48dp);
-            mWithoutIdentUserPic.setColorFilter(Color.parseColor("#5D5D5D"));
+            mWithoutIdentUserPic.setColorFilter(getResources().getColor(R.color.content_5d5d5d));
         } else {
             mClearWithoutIdentUser.setVisibility(View.VISIBLE);
             BindingAdapterUtils.increaseTouch(mClearWithoutIdentUser, 80);
@@ -1082,7 +1083,7 @@ public class ExploreFiltersActivity extends AppCompatActivity {
             } else {
                 Picasso.with(this).
                         load(iconUrl).
-                        placeholder(R.drawable.ic_account_circle_black_48dp).
+                        placeholder(ContextCompat.getDrawable(this, R.drawable.ic_account_circle_black_48dp)).
                         fit().
                         centerCrop().
                         transform(new UserActivitiesAdapter.CircleTransform()).
@@ -1236,7 +1237,7 @@ public class ExploreFiltersActivity extends AppCompatActivity {
             clear.setVisibility(View.GONE);
             name.setText("");
             pic.setImageResource(R.drawable.ic_account_circle_black_48dp);
-            pic.setColorFilter(Color.parseColor("#5D5D5D"));
+            pic.setColorFilter(getResources().getColor(R.color.content_5d5d5d));
             return;
         }
 
@@ -1251,7 +1252,7 @@ public class ExploreFiltersActivity extends AppCompatActivity {
         } else {
             Picasso.with(this).
                     load(iconUrl).
-                    placeholder(R.drawable.ic_account_circle_black_48dp).
+                    placeholder(ContextCompat.getDrawable(this, R.drawable.ic_account_circle_black_48dp)).
                     fit().
                     centerCrop().
                     transform(new UserActivitiesAdapter.CircleTransform()).
@@ -1298,14 +1299,14 @@ public class ExploreFiltersActivity extends AppCompatActivity {
             TextView name = new TextView(this);
             name.setText(hasName ? taxon.getValue() : ("#" + taxonId));
             name.setTextSize(16);
-            name.setTextColor(Color.parseColor("#000000"));
+            name.setTextColor(getResources().getColor(R.color.content_000000));
             name.setSingleLine(true);
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
             row.addView(name, new android.widget.LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
             android.widget.ImageButton remove = new android.widget.ImageButton(this);
             remove.setImageResource(R.drawable.ic_clear_white_48dp);
-            remove.setColorFilter(Color.parseColor("#61000000"));
+            remove.setColorFilter(getResources().getColor(R.color.content_61000000));
             remove.setBackgroundColor(Color.TRANSPARENT);
             remove.setScaleType(ImageView.ScaleType.FIT_CENTER);
             remove.setContentDescription(getString(R.string.filter_remove_taxon));

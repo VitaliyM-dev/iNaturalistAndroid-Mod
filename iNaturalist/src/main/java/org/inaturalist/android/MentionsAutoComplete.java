@@ -82,7 +82,7 @@ public class MentionsAutoComplete implements TextWatcher, AdapterView.OnItemClic
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             mPopupWindow.setElevation(5);
         }
-        mPopupWindow.setBackgroundDrawable(new ColorDrawable(Color.parseColor("#ffffff")));
+        mPopupWindow.setBackgroundDrawable(new ColorDrawable(mContext.getResources().getColor(R.color.surface_ffffff)));
 
         mPopupWindow.setContentView(mMentionsList);
 
@@ -390,7 +390,7 @@ public class MentionsAutoComplete implements TextWatcher, AdapterView.OnItemClic
                 Picasso.with(mContext)
                         .load(iconUrl)
                         .transform(new UserActivitiesAdapter.CircleTransform())
-                        .placeholder(R.drawable.ic_account_circle_black_48dp)
+                        .placeholder(ContextCompat.getDrawable(mContext, R.drawable.ic_account_circle_black_48dp))
                         .into(userPic);
             } else {
                 userPic.setImageResource(R.drawable.ic_account_circle_black_48dp);

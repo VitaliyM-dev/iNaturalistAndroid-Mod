@@ -63,7 +63,7 @@ public class LocationDetailsActivity extends AppCompatActivity implements Locati
 
         mHelper = new ActivityHelper(this);
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
         mLocationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
 
         mObservation = (Observation)getIntent().getSerializableExtra(OBSERVATION);
@@ -79,7 +79,7 @@ public class LocationDetailsActivity extends AppCompatActivity implements Locati
         actionBar.setDisplayHomeAsUpEnabled(true);
         actionBar.setIcon(android.R.color.transparent);
 
-        actionBar.setBackgroundDrawable(new ColorDrawable(Color.parseColor("#ffffff")));
+        actionBar.setBackgroundDrawable(new ColorDrawable(getResources().getColor(R.color.surface_ffffff)));
         actionBar.setLogo(R.drawable.ic_arrow_back_gray_24dp);
         actionBar.setTitle(R.string.location);
 

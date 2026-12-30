@@ -115,7 +115,7 @@
             android:name=".UserProfile"
             android:exported="true"
             android:configChanges="orientation"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:windowActionBar="false">
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
@@ -174,7 +174,7 @@
             android:name=".ProjectDetails"
             android:configChanges="orientation"
             android:label="@string/projects"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:windowActionBar="false">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
@@ -660,7 +660,7 @@
             android:name=".MissionDetails"
             android:configChanges="orientation"
             android:label=""
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"></activity>
         <activity
             android:name=".MissionDetailsMapActivity"
             android:configChanges="orientation"
@@ -710,7 +710,7 @@
             android:label=""></activity>
         <activity
             android:name=".ObservationPhotoEditor"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:windowActionBar="false"
             android:configChanges="orientation"
             android:label=""></activity>
@@ -818,7 +818,7 @@
         <activity
             android:name="com.yalantis.ucrop.UCropActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar" />
 
         <service android:name=".INaturalistService" android:foregroundServiceType="specialUse" />
 

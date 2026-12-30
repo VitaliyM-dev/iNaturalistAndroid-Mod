@@ -41,7 +41,7 @@
         android:id="@+id/search_results"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
+        android:background="@color/surface_ffffff"
         android:divider="#777777"
         android:dividerHeight="1dip"
         android:layout_below="@id/title_bar"

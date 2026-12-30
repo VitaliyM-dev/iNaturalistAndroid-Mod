@@ -1,5 +1,6 @@
 package org.inaturalist.android;
 
+import androidx.core.content.ContextCompat;
 import android.content.Context;
 import android.graphics.Color;
 import android.media.Image;
@@ -250,7 +251,7 @@ public class ProjectsAdapter extends ArrayAdapter<JSONObject> implements Filtera
             if (mIsUser) {
                 req = req.transform(new UserActivitiesAdapter.CircleTransform());
                 req.into(userPic);
-                userPic.setColorFilter(Color.parseColor("#5D5D5D"));
+                userPic.setColorFilter(mContext.getResources().getColor(R.color.content_5d5d5d));
             } else {
                 req.into(projectPicNone);
             }
@@ -264,7 +265,7 @@ public class ProjectsAdapter extends ArrayAdapter<JSONObject> implements Filtera
                     .load(iconUrl)
                     .fit()
                     .centerCrop()
-                    .placeholder(mDefaultIcon);
+                    .placeholder(ContextCompat.getDrawable(mContext, mDefaultIcon));
 
             if (mIsUser) {
                 req = req.transform(new UserActivitiesAdapter.CircleTransform());

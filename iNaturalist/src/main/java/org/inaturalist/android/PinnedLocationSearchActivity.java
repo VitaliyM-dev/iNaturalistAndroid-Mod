@@ -172,7 +172,7 @@ public class PinnedLocationSearchActivity extends AppCompatActivity {
         actionBar.setCustomView(customView);
         actionBar.setLogo(R.drawable.ic_arrow_back);
 
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
         setContentView(R.layout.taxon_search);
         
         mHandler = new Handler();

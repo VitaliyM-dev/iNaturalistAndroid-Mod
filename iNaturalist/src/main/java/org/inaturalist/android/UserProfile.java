@@ -146,7 +146,7 @@ public class UserProfile extends AppCompatActivity implements TabHost.OnTabChang
         final Intent intent = getIntent();
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.user_profile);
 
@@ -467,7 +467,7 @@ public class UserProfile extends AppCompatActivity implements TabHost.OnTabChang
             View bottomLine = tab.findViewById(R.id.bottom_line);
 
             tabNameText.setTypeface(null, Typeface.NORMAL);
-            tabNameText.setTextColor(Color.parseColor("#ACACAC"));
+            tabNameText.setTextColor(getResources().getColor(R.color.content_acacac));
             bottomLine.setVisibility(View.GONE);
         }
 
@@ -502,7 +502,7 @@ public class UserProfile extends AppCompatActivity implements TabHost.OnTabChang
         View bottomLine = tab.findViewById(R.id.bottom_line);
 
         tabNameText.setTypeface(null, Typeface.BOLD);
-        tabNameText.setTextColor(Color.parseColor("#000000"));
+        tabNameText.setTextColor(getResources().getColor(R.color.content_000000));
         bottomLine.setVisibility(View.VISIBLE);
 
         // If there isn't enough room for all tabs, scroll to this one and show a part of the tabs next to it

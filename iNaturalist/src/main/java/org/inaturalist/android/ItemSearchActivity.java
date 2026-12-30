@@ -113,7 +113,7 @@ public class ItemSearchActivity extends AppCompatActivity implements AdapterView
         actionBar.setLogo(R.drawable.ic_arrow_back);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.taxon_search);
 

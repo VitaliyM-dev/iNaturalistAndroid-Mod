@@ -47,7 +47,7 @@
             android:layout_height="match_parent"
             android:scaleType="centerInside"
             android:src="@drawable/play"
-            android:tint="#000000"
+            android:tint="@color/content_000000"
             android:padding="30dp"
             android:layout_marginBottom="20dp"
             android:contentDescription="@string/play_pause_sound"

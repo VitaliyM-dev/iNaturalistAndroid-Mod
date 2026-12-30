@@ -68,7 +68,7 @@ public class NetworkSettings extends AppCompatActivity {
 
         final Intent intent = getIntent();
         mApp = (INaturalistApp)getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.inat_network_settings);
 
@@ -112,7 +112,7 @@ public class NetworkSettings extends AppCompatActivity {
                             new int[]{android.R.attr.state_checked}
                     },
                     new int[]{
-                            Color.DKGRAY, getResources().getColor(R.color.inatapptheme_color)
+                            getResources().getColor(R.color.content_444444), getResources().getColor(R.color.inatapptheme_color)
                     }
             );
             radioButton.setSupportButtonTintList(colorStateList);

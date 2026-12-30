@@ -57,7 +57,7 @@ public class NewMessageActivity extends AppCompatActivity {
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         mApp = (INaturalistApp)getApplication();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
         setContentView(R.layout.new_message);
 
 	    Intent intent = getIntent();

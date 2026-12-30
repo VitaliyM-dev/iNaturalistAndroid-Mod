@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark theme values. See values/colors.xml and values/colors_inatapptheme.xml -->
+<resources>
+    <color name="actionbar_separator">#333333</color>
+    <color name="actionbar_background_start">#1E1E1E</color>
+    <color name="actionbar_background_end">#1E1E1E</color>
+    <color name="actionbar_btn_pressed">#4A4A4A</color>
+    <color name="side_menu_header_bg">#333333</color>
+    <color name="side_menu_header_bg_pressed">#4A4A4A</color>
+    <color name="side_menu_item_bg_current">#333333</color>
+    <color name="side_menu_add_obs_item_bg">#26301A</color>
+    <color name="conservation_near_threatened_text">#CDBB74</color>
+    <color name="conservation_near_threatened_bg">#19CDBB74</color>
+    <color name="conservation_vulnerable_text">#CDBB74</color>
+    <color name="conservation_vulnerable_bg">#19CDBB74</color>
+    <color name="conservation_endangered_text">#FF8A7A</color>
+    <color name="conservation_endangered_bg">#19FF8A7A</color>
+    <color name="conservation_critically_endangered_text">#FF8A7A</color>
+    <color name="conservation_critically_endangered_bg">#19FF8A7A</color>
+    <color name="conservation_extinct_in_the_wild_text">#F0F0F0</color>
+    <color name="conservation_extinct_in_the_wild_bg">#19FFFFFF</color>
+    <color name="conservation_extinct_text">#F0F0F0</color>
+    <color name="conservation_extinct_bg">#19FFFFFF</color>
+    <color name="inatapptheme_color_highlighted_grid_items">#2F3D1A</color>
+    <color name="inatapptheme_color_gray">#1E1E1E</color>
+    <color name="inatapptheme_color_unviewed_update">#2A3518</color>
+    <color name="inatapptheme_color_highlighted_update">#4A6020</color>
+    <color name="inatapptheme_color_error">#4A2229</color>
+    <color name="inatapptheme_color_being_uploaded">#2A3518</color>
+    <color name="ucrop_color_widget_background">#1E1E1E</color>
+</resources>

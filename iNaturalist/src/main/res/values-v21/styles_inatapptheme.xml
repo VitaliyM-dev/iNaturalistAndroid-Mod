@@ -12,7 +12,7 @@
   </style>
 
     <style name="iNatActionBar" parent="@style/Widget.AppCompat.Light.ActionBar.Solid">
-        <item name="android:background">#ffffff</item>
+        <item name="android:background">@color/surface_ffffff</item>
         <item name="elevation">3dp</item>
         <item name="titleTextStyle">@style/iNatTitleTextStyle</item>
     </style>

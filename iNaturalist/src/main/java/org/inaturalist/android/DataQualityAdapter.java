@@ -93,7 +93,7 @@ class DataQualityAdapter extends ArrayAdapter<DataQualityItem> {
 
         title.setText(item.titleResource);
         icon.setImageResource(item.iconResource);
-        icon.setColorFilter(Color.parseColor("#999999"));
+        icon.setColorFilter(mContext.getResources().getColor(R.color.content_999999));
 
         if (!item.isVotable) {
             agreeIcon.setVisibility(View.GONE);

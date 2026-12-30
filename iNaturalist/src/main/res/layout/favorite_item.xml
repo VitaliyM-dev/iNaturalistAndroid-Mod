@@ -7,7 +7,7 @@
     android:paddingEnd="10dp"
     android:paddingBottom="0dp"
     android:minHeight="42dp"
-    android:background="#ffffff">
+    android:background="@color/surface_ffffff">
     <ImageView
         android:id="@+id/user_pic"
         android:layout_width="32dp"
@@ -27,7 +27,7 @@
         android:layout_marginStart="7dp"
         android:text="username"
         android:textSize="15sp"
-        android:textColor="#000000"
+        android:textColor="@color/content_000000"
         />
 
     <TextView
@@ -39,14 +39,14 @@
         android:layout_marginStart="7dp"
         android:text="Feb 22, 2015"
         android:textSize="15sp"
-        android:textColor="#7f7f7f"
+        android:textColor="@color/content_7f7f7f"
         android:layout_marginEnd="18dp"
         />
 
     <View
         android:layout_width="fill_parent"
         android:layout_height="1dp"
-        android:background="#DFDFDF"
+        android:background="@color/surface_dfdfdf"
         android:layout_alignParentBottom="true"
         android:layout_marginStart="40dp"
         />

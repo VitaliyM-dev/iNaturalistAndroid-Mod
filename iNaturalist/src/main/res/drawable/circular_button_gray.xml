@@ -5,7 +5,7 @@
     <item android:state_pressed="true" >
         <shape android:shape="rectangle">
             <corners android:radius="20dp" />
-            <solid android:color="#999595" />
+            <solid android:color="@color/surface_999595" />
             <padding
                 android:left="5dp"
                 android:top="5dp"
@@ -17,7 +17,7 @@
     <item android:state_focused="true">
         <shape android:shape="rectangle">
             <corners android:radius="20dp" />
-            <solid android:color="#999595" />
+            <solid android:color="@color/surface_999595" />
             <padding
                 android:left="5dp"
                 android:top="5dp"
@@ -28,7 +28,7 @@
     <item android:state_enabled="false">
         <shape android:shape="rectangle">
             <corners android:radius="20dp" />
-            <solid android:color="#E4E4E4" />
+            <solid android:color="@color/surface_e4e4e4" />
             <padding
                 android:left="5dp"
                 android:top="5dp"
@@ -40,7 +40,7 @@
     <item android:state_enabled="true">
         <shape android:shape="rectangle">
             <corners android:radius="20dp" />
-            <solid android:color="#E4E4E4" />
+            <solid android:color="@color/surface_e4e4e4" />
             <padding
                 android:left="5dp"
                 android:top="5dp"

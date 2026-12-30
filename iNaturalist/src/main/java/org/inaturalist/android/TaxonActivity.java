@@ -516,6 +516,12 @@ public class TaxonActivity extends AppCompatActivity implements TaxonomyAdapter.
         graph.getLegend().setFormToTextSpace(5);
         graph.getLegend().setTextSize(15);
 
+        int textColor = getResources().getColor(R.color.content_000000);
+        xAxis.setTextColor(textColor);
+        graph.getAxisLeft().setTextColor(textColor);
+        graph.getAxisRight().setTextColor(textColor);
+        graph.getLegend().setTextColor(textColor);
+
         graph.animateXY(500, 500);
 
         // Refresh
@@ -657,7 +663,7 @@ public class TaxonActivity extends AppCompatActivity implements TaxonomyAdapter.
         final ActionBar actionBar = getSupportActionBar();
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         mHelper = new ActivityHelper(this);
 
@@ -923,8 +929,8 @@ public class TaxonActivity extends AppCompatActivity implements TaxonomyAdapter.
         } else {
             mConservationStatusContainer.setVisibility(View.VISIBLE);
 
-            int textColor = mApp.getColorResourceByName("conservation_" + conservationStatusName + "_text");
-            int backgroundColor = mApp.getColorResourceByName("conservation_" + conservationStatusName + "_bg");
+            int textColor = mApp.getColorResourceByName(this, "conservation_" + conservationStatusName + "_text");
+            int backgroundColor = mApp.getColorResourceByName(this, "conservation_" + conservationStatusName + "_bg");
 
             mConservationStatus.setText(mApp.getStringResourceByName("conservation_status_" + conservationStatusName));
             mConservationStatusContainer.setBackgroundColor(backgroundColor);

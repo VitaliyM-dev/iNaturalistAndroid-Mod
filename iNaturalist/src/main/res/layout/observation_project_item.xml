@@ -54,7 +54,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="fill_parent"
                 android:src="@drawable/ic_work_black_24dp"
-                android:background="#dbdbdb"
+                android:background="@color/surface_dbdbdb"
                 android:tint="#ffffff"
                 android:padding="10dp"
                 android:visibility="visible"
@@ -71,7 +71,7 @@
                 android:layout_marginBottom="1dp"
                 android:textStyle="bold"
                 android:textColor="#ffffff"
-                android:background="#cecece"
+                android:background="@color/surface_cecece"
                 android:layout_alignParentBottom="true"
                 android:layout_alignParentEnd="true"
                 />
@@ -96,7 +96,7 @@
     <View
         android:layout_width="fill_parent"
         android:layout_height="1px"
-        android:background="#dfdfdf"
+        android:background="@color/surface_dfdfdf"
         android:layout_marginStart="76dp"
         android:layout_alignParentBottom="true"
         android:paddingEnd="0dp"

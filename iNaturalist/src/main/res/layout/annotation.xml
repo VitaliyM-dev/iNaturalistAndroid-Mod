@@ -8,7 +8,7 @@
         xmlns:bind="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#F5F5F5">
+        android:background="@color/surface_f5f5f5">
 
         <LinearLayout
             android:id="@+id/main_view"
@@ -24,7 +24,7 @@
                 android:layout_height="wrap_content"
                 android:text="Life Stage very very very long"
                 android:textSize="15sp"
-                android:textColor="#808080"
+                android:textColor="@color/content_808080"
                 android:layout_gravity="top"
                 />
 
@@ -49,7 +49,7 @@
                         android:scaleType="centerInside"
                         android:src="@drawable/baseline_arrow_drop_down_black_48"
                         android:contentDescription="@string/expand_annotation_to_agree_or_disagree"
-                        android:tint="#C3C3C3"
+                        android:tint="@color/content_c3c3c3"
                         android:focusable="true" />
 
                     <RelativeLayout
@@ -89,7 +89,7 @@
                             android:layout_marginStart="5dp"
                             android:layout_alignParentEnd="true"
                             android:contentDescription="@string/delete_attribute_value"
-                            android:tint="#C3C3C3"
+                            android:tint="@color/content_c3c3c3"
                             android:src="@drawable/baseline_cancel_black_24" />
 
 
@@ -99,7 +99,7 @@
                             android:layout_height="wrap_content"
                             android:text="Larva very very very very long"
                             android:textSize="15sp"
-                            android:textColor="#808080"
+                            android:textColor="@color/content_808080"
                             android:layout_gravity="top"
                             android:layout_toEndOf="@id/user_pic"
                             android:layout_toStartOf="@id/delete_attribute_value"
@@ -143,7 +143,7 @@
                             android:layout_height="24dp"
                             android:layout_gravity="center_vertical"
                             android:importantForAccessibility="no"
-                            android:tint="#C3C3C3"
+                            android:tint="@color/content_c3c3c3"
                             android:src="@drawable/baseline_thumb_up_black_36" />
 
                         <TextView
@@ -152,7 +152,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/agree2"
                             android:textSize="13sp"
-                            android:tint="#C3C3C3"
+                            android:tint="@color/content_c3c3c3"
                             android:layout_gravity="center_vertical"
                             android:layout_marginStart="5dp"
                             />
@@ -181,7 +181,7 @@
                             android:id="@+id/disagree_icon"
                             android:layout_width="24dp"
                             android:layout_height="24dp"
-                            android:tint="#C3C3C3"
+                            android:tint="@color/content_c3c3c3"
                             android:layout_gravity="center_vertical"
                             android:importantForAccessibility="no"
                             android:src="@drawable/baseline_thumb_down_black_36" />
@@ -192,7 +192,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/disagree"
                             android:textSize="13sp"
-                            android:tint="#C3C3C3"
+                            android:tint="@color/content_c3c3c3"
                             android:layout_gravity="center_vertical"
                             android:layout_marginStart="5dp"
                             />

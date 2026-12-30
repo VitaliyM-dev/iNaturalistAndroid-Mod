@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
-    android:background="#F5F5F5"
+    android:background="@color/surface_f5f5f5"
     >
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,7 +18,7 @@
             android:layout_height="wrap_content"
             android:text="Project title"
             android:textSize="24sp"
-            android:textColor="#000000" />
+            android:textColor="@color/content_000000" />
         <TextView
             android:id="@+id/project_description"
             android:layout_width="fill_parent"
@@ -29,7 +29,7 @@
             android:paddingStart="19dp"
             android:paddingEnd="19dp"
             android:textSize="14sp"
-            android:textColor="#000000" />
+            android:textColor="@color/content_000000" />
 
         <LinearLayout
             android:id="@+id/terms_container"
@@ -39,7 +39,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
             <View
-                android:background="#cccccc"
+                android:background="@color/surface_cccccc"
                 android:layout_width="match_parent"
                 android:layout_marginBottom="14dp"
                 android:layout_height="1px" />
@@ -63,7 +63,7 @@
                 android:paddingStart="19dp"
                 android:paddingEnd="19dp"
                 android:textSize="14sp"
-                android:textColor="#000000" />
+                android:textColor="@color/content_000000" />
 
         </LinearLayout>
 
@@ -75,7 +75,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
             <View
-                android:background="#cccccc"
+                android:background="@color/surface_cccccc"
                 android:layout_width="match_parent"
                 android:layout_marginBottom="14dp"
                 android:layout_height="1px" />
@@ -99,7 +99,7 @@
                 android:paddingStart="19dp"
                 android:paddingEnd="19dp"
                 android:textSize="14sp"
-                android:textColor="#000000" />
+                android:textColor="@color/content_000000" />
 
         </LinearLayout>
     </LinearLayout>

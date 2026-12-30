@@ -55,7 +55,7 @@ public class DeleteAccount extends BaseFragmentActivity {
         super.onCreate(savedInstanceState);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
         setContentView(R.layout.delete_account);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

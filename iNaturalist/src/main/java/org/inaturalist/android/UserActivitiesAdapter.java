@@ -175,7 +175,7 @@ class UserActivitiesAdapter extends ArrayAdapter<String> {
                 if (userIconUrl != null) {
                     Picasso.with(mContext).
                             load(userIconUrl).
-                            placeholder(R.drawable.ic_person_black_24dp).
+                            placeholder(ContextCompat.getDrawable(mContext, R.drawable.ic_person_black_24dp)).
                             transform(new CircleTransform()).
                             into(userPic);
                 } else {

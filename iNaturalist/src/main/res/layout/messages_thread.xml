@@ -6,7 +6,7 @@
 
     <RelativeLayout
         android:id="@+id/bottom_view"
-        android:background="#edeeef"
+        android:background="@color/surface_edeeef"
         android:paddingStart="21dp"
         android:paddingEnd="21dp"
         android:paddingTop="10dp"

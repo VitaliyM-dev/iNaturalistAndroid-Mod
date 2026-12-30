@@ -704,11 +704,11 @@ class ObservationCursorAdapter extends SimpleCursorAdapter implements AbsListVie
                     // Don't show comment/id count if no unread ones are available
                     commentIdContainer.setVisibility(View.INVISIBLE);
                 } else {
-                    commentCount.setTextColor(Color.parseColor("#959595"));
-                    idCount.setTextColor(Color.parseColor("#959595"));
+                    commentCount.setTextColor(mContext.getResources().getColor(R.color.content_959595));
+                    idCount.setTextColor(mContext.getResources().getColor(R.color.content_959595));
 
-                    commentIcon.setColorFilter(Color.parseColor("#707070"));
-                    idIcon.setColorFilter(Color.parseColor("#707070"));
+                    commentIcon.setColorFilter(mContext.getResources().getColor(R.color.content_707070));
+                    idIcon.setColorFilter(mContext.getResources().getColor(R.color.content_707070));
                 }
             }
 
@@ -812,9 +812,9 @@ class ObservationCursorAdapter extends SimpleCursorAdapter implements AbsListVie
 
         progress.setVisibility(View.GONE);
         if (!mIsGrid) {
-            placeGuess.setTextColor(Color.parseColor("#666666"));
+            placeGuess.setTextColor(mContext.getResources().getColor(R.color.content_666666));
             dateObserved.setVisibility(View.VISIBLE);
-            speciesGuess.setTextColor(Color.parseColor("#000000"));
+            speciesGuess.setTextColor(mContext.getResources().getColor(R.color.content_000000));
         }
 
         String scientificName = c.getString(c.getColumnIndexOrThrow(Observation.SCIENTIFIC_NAME));
@@ -860,7 +860,7 @@ class ObservationCursorAdapter extends SimpleCursorAdapter implements AbsListVie
                 locationIcon.setVisibility(View.VISIBLE);
                 view.setBackgroundResource(R.drawable.observation_item_background);
             } else {
-                view.setBackgroundColor(Color.parseColor("#DDDDDD"));
+                view.setBackgroundColor(mContext.getResources().getColor(R.color.surface_dddddd));
             }
         }
 
@@ -900,7 +900,7 @@ class ObservationCursorAdapter extends SimpleCursorAdapter implements AbsListVie
                 if (!mIsGrid) {
                     view.setBackgroundResource(R.drawable.observation_item_background);
                 } else {
-                    view.setBackgroundColor(Color.parseColor("#DDDDDD"));
+                    view.setBackgroundColor(mContext.getResources().getColor(R.color.surface_dddddd));
                 }
             }
         }
@@ -912,12 +912,12 @@ class ObservationCursorAdapter extends SimpleCursorAdapter implements AbsListVie
             checkbox.setColorFilter(Color.parseColor("#74Ac00"));
 
             if (!mIsGrid) {
-                view.setBackgroundColor(Color.parseColor("#DDDDDD"));
+                view.setBackgroundColor(mContext.getResources().getColor(R.color.surface_dddddd));
             } else {
                 checkboxBackground.setVisibility(View.VISIBLE);
                 int padding = (int)mHelper.dpToPx(10);
                 container.setPadding(padding, padding, padding, padding);
-                view.setBackgroundColor(Color.parseColor("#CCCCCC"));
+                view.setBackgroundColor(mContext.getResources().getColor(R.color.surface_cccccc));
                 obsImage.setLayoutParams(new RelativeLayout.LayoutParams(mDimension - padding * 2, mDimension - padding * 2));
             }
         } else {
@@ -930,7 +930,7 @@ class ObservationCursorAdapter extends SimpleCursorAdapter implements AbsListVie
                 container.setPadding(0, 0, 0, 0);
                 obsImage.setLayoutParams(new RelativeLayout.LayoutParams(mDimension, mDimension));
             } else {
-                checkbox.setColorFilter(Color.parseColor("#000000"));
+                checkbox.setColorFilter(mContext.getResources().getColor(R.color.content_000000));
             }
         }
 
@@ -966,19 +966,19 @@ class ObservationCursorAdapter extends SimpleCursorAdapter implements AbsListVie
             checkbox.setAlpha(1.0f);
 
             if (!mIsGrid) {
-                view.setBackgroundColor(Color.parseColor("#DDDDDD"));
+                view.setBackgroundColor(mContext.getResources().getColor(R.color.surface_dddddd));
             } else {
                 checkboxBackground.setVisibility(View.VISIBLE);
                 animator = ValueAnimator.ofInt(0, padding);
-                view.setBackgroundColor(Color.parseColor("#CCCCCC"));
+                view.setBackgroundColor(mContext.getResources().getColor(R.color.surface_cccccc));
             }
         } else {
             checkbox.setImageResource(R.drawable.baseline_radio_button_unchecked_24);
             checkbox.setAlpha(0.5f);
 
             if (!mIsGrid) {
-                view.setBackgroundColor(Color.parseColor("#FFFFFF"));
-                checkbox.setColorFilter(Color.parseColor("#000000"));
+                view.setBackgroundColor(mContext.getResources().getColor(R.color.surface_ffffff));
+                checkbox.setColorFilter(mContext.getResources().getColor(R.color.content_000000));
             } else {
                 checkbox.setColorFilter(Color.parseColor("#FFFFFF"));
                 checkboxBackground.setVisibility(View.GONE);

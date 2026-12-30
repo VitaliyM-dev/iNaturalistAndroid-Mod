@@ -1,5 +1,6 @@
 package org.inaturalist.android;
 
+import androidx.core.content.ContextCompat;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -435,7 +436,7 @@ public class TaxonSearchActivity extends AppCompatActivity {
                 JSONObject defaultPhoto = taxon.optJSONObject("default_photo");
                 Picasso.with(mContext)
                         .load(defaultPhoto.optString("square_url"))
-                        .placeholder(TaxonUtils.observationIcon(taxon))
+                        .placeholder(ContextCompat.getDrawable(mContext, TaxonUtils.observationIcon(taxon)))
                         .fit()
                         .centerCrop()
                         .into(taxonPhoto);
@@ -498,7 +499,7 @@ public class TaxonSearchActivity extends AppCompatActivity {
         actionBar.setCustomView(customView);
         actionBar.setLogo(R.drawable.ic_arrow_back);
 
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.taxon_search);
         
@@ -520,7 +521,7 @@ public class TaxonSearchActivity extends AppCompatActivity {
             mObservationJson = intent.getStringExtra(OBSERVATION_JSON);
         }
 
-        mAdapter = new TaxonAutoCompleteAdapter(getApplicationContext(), R.layout.taxon_result_item);
+        mAdapter = new TaxonAutoCompleteAdapter(this, R.layout.taxon_result_item);
         final EditText autoCompView = (EditText) customView.findViewById(R.id.search_text);
         
         autoCompView.addTextChangedListener(new TextWatcher() {

@@ -161,7 +161,7 @@ public class LocationChooserActivity extends AppCompatActivity implements Locati
         mPlacesClient = Places.createClient(this);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.location_chooser);
 
@@ -926,7 +926,7 @@ public class LocationChooserActivity extends AppCompatActivity implements Locati
                         mMap.setOnCameraMoveListener(new GoogleMap.OnCameraMoveListener() {
                             @Override
                             public void onCameraMove() {
-                                mObservationsMapMyLocation.setColorFilter(Color.parseColor("#676767"));
+                                mObservationsMapMyLocation.setColorFilter(getResources().getColor(R.color.content_676767));
 
                                 if (!mNoMapRefresh) {
                                     // User moved the map view - reset place guess

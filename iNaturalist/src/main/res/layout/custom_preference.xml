@@ -45,7 +45,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:singleLine="true"
-            android:textColor="#000000"
+            android:textColor="@color/content_000000"
             android:textSize="17sp"
             android:ellipsize="marquee" />
 
@@ -55,7 +55,7 @@
             android:layout_below="@android:id/title"
             android:layout_alignStart="@android:id/title"
             android:layout_alignLeft="@android:id/title"
-            android:textColor="#8B8B8B"
+            android:textColor="@color/content_8b8b8b"
             android:textSize="15sp"
             android:maxLines="10" />
 

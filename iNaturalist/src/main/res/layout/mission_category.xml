@@ -24,7 +24,7 @@
         android:id="@+id/category_name"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:textColor="#FF3A3A3A"
+        android:textColor="@color/content_3a3a3a"
         android:ellipsize="end"
         android:gravity="center_horizontal"
         android:textSize="11sp"

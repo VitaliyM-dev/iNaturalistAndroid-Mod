@@ -13,7 +13,7 @@
 
         <ScrollView
             android:id="@+id/scroll_view"
-            android:background="#EEEEEE"
+            android:background="@color/surface_eeeeee"
             android:layout_height="match_parent"
             android:layout_width="fill_parent">
 
@@ -21,15 +21,15 @@
             <LinearLayout
                 android:orientation="vertical" android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#EEEEEE">
+                android:background="@color/surface_eeeeee">
 
                 <TextView
                     android:id="@+id/errors"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
                     android:text="Errors"
-                    android:background="#F3D4DB"
-                    android:textColor="#C8565F"
+                    android:background="@color/error_background"
+                    android:textColor="@color/error_text"
                     android:padding="10dp"
                     android:visibility="gone"
                     />
@@ -41,7 +41,7 @@
                     android:paddingEnd="@dimen/obs_detail_gutter"
                     android:layout_marginTop="10dp"
                     android:layout_marginBottom="10dp"
-                    android:background="#EEEEEE">
+                    android:background="@color/surface_eeeeee">
                     <ImageView
                         android:id="@+id/user_pic"
                         inat_increaseTouch='@{80}'
@@ -80,7 +80,7 @@
 
                 <RelativeLayout
                     android:id="@+id/photos_container"
-                    android:background="#CECACF"
+                    android:background="@color/surface_cecacf"
                     android:layout_width="fill_parent"
                     android:layout_height="217dp">
                     <androidx.viewpager.widget.ViewPager
@@ -133,7 +133,7 @@
                             android:layout_width="100dp"
                             android:layout_height="100dp"
                             android:importantForAccessibility="no"
-                            android:tint="#C3C3C3"
+                            android:tint="@color/content_c3c3c3"
                             android:src="@drawable/iconic_taxon_unknown" />
 
                         <TextView
@@ -142,7 +142,7 @@
                             android:layout_gravity="center"
                             android:gravity="center"
                             android:text="@string/no_photo"
-                            android:textColor="#54000000"
+                            android:textColor="@color/content_54000000"
                             android:textSize="16sp" />
 
                     </LinearLayout>
@@ -151,7 +151,7 @@
 
                 <RelativeLayout
                     android:id="@+id/id_row"
-                    android:background="#FFFFFF"
+                    android:background="@color/surface_ffffff"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
                     android:paddingStart="@dimen/obs_detail_gutter"
@@ -183,12 +183,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textIsSelectable="true"
-                            android:textColor="#000000" />
+                            android:textColor="@color/content_000000" />
 
                         <TextView
                             android:id="@+id/id_sub_name"
                             android:textSize="14sp"
-                            android:textColor="#66000000"
+                            android:textColor="@color/content_66000000"
                             android:text="@string/unknown"
                             android:textIsSelectable="true"
                             android:layout_width="wrap_content"
@@ -207,14 +207,14 @@
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
                                 android:src="@drawable/ic_error_black_24dp"
-                                android:tint="#C32417"
+                                android:tint="@color/warning_red"
                                 android:layout_marginEnd="5dp"
                                 android:importantForAccessibility="no"
                                 />
                             <TextView
                                 android:text="@string/inactive_taxon"
                                 android:textSize="16sp"
-                                android:textColor="#C32417"
+                                android:textColor="@color/warning_red"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textIsSelectable="false"
@@ -238,7 +238,7 @@
                 <View
                     android:layout_width="fill_parent"
                     android:layout_height="1px"
-                    android:background="#cccccc"
+                    android:background="@color/surface_cccccc"
                     />
 
                 <TabHost
@@ -257,12 +257,12 @@
                             android:elevation="2dp"
                             android:outlineProvider="bounds"
                             android:paddingTop="0dp"
-                            android:background="#ffffff"
+                            android:background="@color/surface_ffffff"
                             android:layout_marginTop="-3dp">
                             <FrameLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:background="#ffffff">
+                                android:background="@color/surface_ffffff">
 
                                 <TabWidget
                                     android:id="@android:id/tabs"
@@ -296,7 +296,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/sync_obs_to_see_favs"
                         android:textSize="17sp"
-                        android:textColor="#7A7A7A"
+                        android:textColor="@color/content_7a7a7a"
                         android:gravity="center"
                         android:paddingTop="10dp"
                         android:paddingBottom="20dp"
@@ -312,7 +312,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/login_in_to_fav"
                         android:textSize="17sp"
-                        android:textColor="#7A7A7A"
+                        android:textColor="@color/content_7a7a7a"
                         android:gravity="center"
                         android:paddingTop="10dp"
                         android:paddingBottom="20dp"
@@ -376,7 +376,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/be_the_first_to_fave_this_obs"
                         android:textSize="17sp"
-                        android:textColor="#7A7A7A"
+                        android:textColor="@color/content_7a7a7a"
                         android:gravity="center"
                         android:paddingTop="20dp"
                         android:paddingBottom="10dp"
@@ -461,7 +461,7 @@
 
                     <View
                         android:id="@+id/comment_id_list_background"
-                        android:background="#D8D8D8"
+                        android:background="@color/surface_d8d8d8"
                         android:layout_width="6dp"
                         android:layout_height="1dp"
                         android:layout_marginStart="30dp"
@@ -493,7 +493,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/sync_obs_to_add_comments_ids"
                         android:textSize="17sp"
-                        android:textColor="#7A7A7A"
+                        android:textColor="@color/content_7a7a7a"
                         android:gravity="center"
                         android:paddingTop="10dp"
                         android:paddingBottom="20dp"
@@ -509,7 +509,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/login_in_to_add_comments_ids"
                         android:textSize="17sp"
-                        android:textColor="#7A7A7A"
+                        android:textColor="@color/content_7a7a7a"
                         android:gravity="center"
                         android:paddingTop="10dp"
                         android:paddingBottom="20dp"
@@ -567,7 +567,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/leave_a_comment"
                             android:textSize="17sp"
-                            android:textColor="#7A7A7A"
+                            android:textColor="@color/content_7a7a7a"
                             android:gravity="center"
                             android:paddingTop="10dp"
                             android:paddingBottom="20dp"
@@ -645,7 +645,7 @@
                     android:layout_height="wrap_content">
 
                     <LinearLayout
-                        android:background="#F1F1F1"
+                        android:background="@color/surface_f1f1f1"
                         android:id="@+id/notes_container"
                         android:orientation="vertical"
                         android:layout_width="fill_parent"
@@ -654,7 +654,7 @@
                         <TextView
                             android:text="@string/notes"
                             android:textSize="18sp"
-                            android:textColor="#000000"
+                            android:textColor="@color/content_000000"
                             android:layout_marginTop="10dp"
                             android:layout_marginStart="@dimen/obs_detail_gutter"
                             android:layout_marginEnd="@dimen/obs_detail_gutter"
@@ -664,7 +664,7 @@
 
                         <TextView
                             android:id="@+id/notes"
-                            android:textColor="#757575"
+                            android:textColor="@color/content_757575"
                             android:text="a sdlkasj dlkasjlkdj aslkjd laksjd lkasj dalksj dlakjd aslkjdlkasjd laj dkaj dlasj dlkaj dasjlkdalkj alks lka dlkasldk aslkd alkd alks dlaksj dlkasjd alksj dlkas"
                             android:textIsSelectable="true"
                             android:layout_width="fill_parent"
@@ -676,7 +676,7 @@
                         <View
                             android:layout_width="fill_parent"
                             android:layout_height="1px"
-                            android:background="#1e000000"
+                            android:background="@color/divider_1e000000"
                             android:layout_marginBottom="5dp"
                             android:layout_marginTop="10dp"
                             />
@@ -684,7 +684,7 @@
                     </LinearLayout>
 
                     <RelativeLayout
-                        android:background="#F1F1F1"
+                        android:background="@color/surface_f1f1f1"
                         android:layout_width="fill_parent"
                         android:layout_height="230dp">
 
@@ -693,7 +693,7 @@
                             android:layout_centerInParent="true"
                             android:layout_width="fill_parent"
                             android:layout_height="fill_parent"
-                            android:background="#C7C2C8"
+                            android:background="@color/surface_c7c2c8"
                             android:padding="0dp"
                             android:visibility="gone"
                             android:layout_marginStart="22dp"
@@ -762,7 +762,7 @@
                                 android:src="@drawable/ic_visibility_off_black_24dp"
                                 android:layout_alignParentEnd="true"
                                 android:layout_centerVertical="true"
-                                android:tint="#9A9A9A"
+                                android:tint="@color/content_9a9a9a"
                                 android:importantForAccessibility="no"
                                 />
                             <TextView
@@ -774,7 +774,7 @@
                                 android:ellipsize="end"
                                 android:textDirection="locale"
                                 android:lines="1"
-                                android:textColor="#89000000"
+                                android:textColor="@color/content_89000000"
                                 android:layout_centerVertical="true"
                                 android:layout_alignParentStart="true"
                                 />
@@ -785,7 +785,7 @@
                     <View
                         android:layout_width="fill_parent"
                         android:layout_height="1px"
-                        android:background="#1e000000"
+                        android:background="@color/divider_1e000000"
                         android:layout_marginBottom="5dp"
                         android:layout_marginTop="10dp"
                         />
@@ -910,7 +910,7 @@
                     <RelativeLayout
                         android:id="@+id/data_quality_reason"
                         android:padding="@dimen/obs_detail_gutter"
-                        android:background="#EAEAEA"
+                        android:background="@color/surface_eaeaea"
                         android:layout_width="fill_parent"
                         android:layout_height="wrap_content">
                         <ImageView
@@ -940,7 +940,7 @@
                     <View
                         android:layout_width="fill_parent"
                         android:layout_height="1px"
-                        android:background="#1e000000"
+                        android:background="@color/divider_1e000000"
                         />
 
                     <RelativeLayout
@@ -1003,7 +1003,7 @@
                             <View
                                 android:layout_width="fill_parent"
                                 android:layout_height="1px"
-                                android:background="#1e000000"
+                                android:background="@color/divider_1e000000"
                                 android:layout_below="@id/annotations_list"
                                 android:layout_marginTop="24dp"
                                 />
@@ -1103,7 +1103,7 @@
                             <TextView
                                 android:text="@string/id"
                                 android:textSize="15sp"
-                                android:textColor="#808080"
+                                android:textColor="@color/content_808080"
                                 android:textStyle="bold"
                                 android:layout_marginEnd="15dp"
                                 android:layout_marginBottom="10dp"
@@ -1113,7 +1113,7 @@
                                 android:id="@+id/observation_id"
                                 android:text="123456789"
                                 android:textSize="15sp"
-                                android:textColor="#808080"
+                                android:textColor="@color/content_808080"
                                 android:textIsSelectable="true"
                                 android:layout_height="wrap_content"
                                 android:textDirection="locale"
@@ -1123,7 +1123,7 @@
                             <TextView
                                 android:text="@string/uuid"
                                 android:textSize="15sp"
-                                android:textColor="#808080"
+                                android:textColor="@color/content_808080"
                                 android:textStyle="bold"
                                 android:layout_marginEnd="15dp"
                                 android:layout_marginBottom="10dp"
@@ -1133,7 +1133,7 @@
                                 android:id="@+id/observation_uuid"
                                 android:text="abcdef-12345-78990"
                                 android:textSize="15sp"
-                                android:textColor="#808080"
+                                android:textColor="@color/content_808080"
                                 android:textIsSelectable="true"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="2"
@@ -1145,7 +1145,7 @@
                             <TextView
                                 android:text="@string/url"
                                 android:textSize="15sp"
-                                android:textColor="#808080"
+                                android:textColor="@color/content_808080"
                                 android:textStyle="bold"
                                 android:layout_marginEnd="15dp"
                                 android:layout_marginBottom="10dp"
@@ -1155,7 +1155,7 @@
                                 android:id="@+id/observation_url"
                                 android:text="https://www.inaturalist.org"
                                 android:textSize="15sp"
-                                android:textColor="#808080"
+                                android:textColor="@color/content_808080"
                                 android:textIsSelectable="true"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="2"
@@ -1184,7 +1184,7 @@
             android:paddingStart="17dp"
             android:paddingEnd="0dp"
             android:paddingBottom="0dp"
-            android:background="#ffffff"
+            android:background="@color/surface_ffffff"
             android:layout_alignParentBottom="true"
             android:minHeight="50dp"
             android:layout_width="match_parent"

@@ -27,7 +27,7 @@
         android:layout_marginEnd="9dp"
         android:padding="5dp"
         android:tint="#FFFFFF"
-        android:background="#DDD"
+        android:background="@color/surface_dddddd"
         android:visibility="gone"
         android:importantForAccessibility="no"
         />
@@ -40,7 +40,7 @@
            android:layout_alignParentStart="true"
            android:layout_centerVertical="true"
            android:layout_marginEnd="9dp"
-           android:background="#DDDDDD"
+           android:background="@color/surface_dddddd"
            android:importantForAccessibility="no"
            android:src="@drawable/actionbar_back_indicator" />
 
@@ -56,7 +56,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 style="@android:style/TextAppearance.Medium"
-                android:textColor="#000000"
+                android:textColor="@color/content_000000"
                 android:text="TextView" />
 
             <TextView

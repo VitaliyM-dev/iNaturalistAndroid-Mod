@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:background="#ffffff"
+    android:background="@color/surface_ffffff"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:paddingStart="16dp"
@@ -28,7 +28,7 @@
         android:layout_marginStart="9dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp"
-        android:tint="#7A7A7A"
+        android:tint="@color/content_7a7a7a"
         android:src="@drawable/ic_check_circle_black_24dp"
         android:contentDescription="@string/choose_this_option" />
 
@@ -41,7 +41,7 @@
         android:layout_toStartOf="@id/select_taxon"
         android:paddingStart="8dp"
         android:paddingEnd="8dp"
-        android:tint="#7A7A7A"
+        android:tint="@color/content_7a7a7a"
         android:src="@drawable/ic_compare"
         android:contentDescription="@string/compare_observation_with_this_option" />
 
@@ -58,7 +58,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="15sp"
-            android:textColor="#DE000000"
+            android:textColor="@color/content_de000000"
             android:text="TextView"
             tools:text="@string/reptiles"
             />
@@ -67,7 +67,7 @@
             android:id="@+id/taxon_scientific_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#8A000000"
+            android:textColor="@color/content_8a000000"
             android:textSize="12sp"
             android:layout_marginTop="3dp"
             android:text="TextView"

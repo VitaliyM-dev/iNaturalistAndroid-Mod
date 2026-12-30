@@ -29,14 +29,14 @@
                 android:id="@+id/popup_coordinates"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#000000"
+                android:textColor="@color/content_000000"
                 android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/popup_elevation"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#5D5D5D"
+                android:textColor="@color/content_5d5d5d"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -47,7 +47,7 @@
             android:layout_marginStart="6dp"
             android:padding="8dp"
             android:src="@drawable/ic_clear_white_48dp"
-            android:tint="#61000000"
+            android:tint="@color/content_61000000"
             android:scaleType="fitCenter"
             android:background="@android:color/transparent"
             android:contentDescription="@string/map_popup_close" />
