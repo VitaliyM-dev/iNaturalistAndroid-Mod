@@ -51,6 +51,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     private SharedPreferences.Editor mPrefEditor;
     private INaturalistApp mApp;
     private ListPreference mDefaultObsAction;
+    private ListPreference mThemePreference;
 
     @Override
     public void onCreatePreferences(Bundle bundle, String s) {
@@ -66,6 +67,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         StrictMode.setVmPolicy(newBuilder.build());
 
         mDefaultObsAction = (ListPreference) getPreferenceManager().findPreference("default_obs_action");
+        mThemePreference = (ListPreference) getPreferenceManager().findPreference("theme");
         mSignInPreference = getPreferenceManager().findPreference("sign_in");
         mSignOutPreference = getPreferenceManager().findPreference("sign_out");
         mAutoSyncPreference = (CheckBoxPreference) getPreferenceManager().findPreference("auto_sync");
@@ -114,6 +116,17 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         mDefaultObsAction.setOnPreferenceChangeListener((preference, newValue) -> {
             mApp.setDefaultObsAction((String)newValue);
             refreshSettings();
+            return false;
+        });
+
+        mThemePreference.setValue(mApp.getThemePreference());
+        mThemePreference.setSummary(mThemePreference.getEntry());
+
+        mThemePreference.setOnPreferenceChangeListener((preference, newValue) -> {
+            // Update the screen first, since it isn't re-created if the new theme looks the same as the current one
+            mThemePreference.setValue((String) newValue);
+            mThemePreference.setSummary(mThemePreference.getEntry());
+            mApp.setThemePreference((String) newValue);
             return false;
         });
 

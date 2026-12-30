@@ -1,6 +1,7 @@
 package org.inaturalist.android;
 
 
+import androidx.core.content.ContextCompat;
 import android.content.Context;
 
 import androidx.appcompat.view.menu.ShowableListMenu;
@@ -123,7 +124,7 @@ class TaxonSuggestionAdapter extends ArrayAdapter<String> {
                     .load(representativePhoto.optString("square_url"))
                     .fit()
                     .centerCrop()
-                    .placeholder(TaxonUtils.observationIcon(taxon))
+                    .placeholder(ContextCompat.getDrawable(mContext, TaxonUtils.observationIcon(taxon)))
                     .into(taxonPhoto);
         } else if (taxon.has("default_photo") && !taxon.isNull("default_photo")) {
             JSONObject defaultPhoto = taxon.optJSONObject("default_photo");
@@ -131,7 +132,7 @@ class TaxonSuggestionAdapter extends ArrayAdapter<String> {
                     .load(defaultPhoto.optString("square_url"))
                     .fit()
                     .centerCrop()
-                    .placeholder(TaxonUtils.observationIcon(taxon))
+                    .placeholder(ContextCompat.getDrawable(mContext, TaxonUtils.observationIcon(taxon)))
                     .into(taxonPhoto);
         } else {
             taxonPhoto.setImageResource(R.drawable.iconic_taxon_unknown);

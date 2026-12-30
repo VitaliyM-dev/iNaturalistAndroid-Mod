@@ -107,7 +107,7 @@ public class CompareSuggestionActivity extends AppCompatActivity {
         actionBar.hide();
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
         mHelper = new ActivityHelper(this);
 
         Intent intent = getIntent();

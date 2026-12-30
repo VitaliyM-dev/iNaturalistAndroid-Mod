@@ -111,7 +111,7 @@ public class ObservationSearchActivity extends AppCompatActivity implements Adap
         actionBar.setLogo(R.drawable.ic_arrow_back);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
         setContentView(R.layout.taxon_search);
         
         mProgress = (ProgressBar) findViewById(R.id.progress);

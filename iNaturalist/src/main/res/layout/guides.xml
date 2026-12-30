@@ -21,7 +21,7 @@
 
             <TabWidget
                 android:id="@android:id/tabs"
-                android:background="#ffffff"
+                android:background="@color/surface_ffffff"
                 android:orientation="horizontal"
                 android:layout_width="fill_parent"
                 android:elevation="3dp"

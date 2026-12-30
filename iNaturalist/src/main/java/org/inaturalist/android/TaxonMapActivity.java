@@ -85,7 +85,7 @@ public class TaxonMapActivity extends AppCompatActivity {
         ActionBar actionBar = getSupportActionBar();
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         mHelper = new ActivityHelper(this);
 

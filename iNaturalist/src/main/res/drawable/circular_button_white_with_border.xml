@@ -5,8 +5,8 @@
     <item android:state_pressed="true" >
         <shape android:shape="rectangle">
             <corners android:radius="30dp" />
-            <stroke android:color="#cccccc" android:width="1dp" />
-            <solid android:color="#b1b1b1" />
+            <stroke android:color="@color/surface_cccccc" android:width="1dp" />
+            <solid android:color="@color/surface_b1b1b1" />
             <padding
                 android:left="5dp"
                 android:top="5dp"
@@ -18,8 +18,8 @@
     <item android:state_focused="true">
         <shape android:shape="rectangle">
             <corners android:radius="30dp" />
-            <stroke android:color="#cccccc" android:width="1dp" />
-            <solid android:color="#b1b1b1" />
+            <stroke android:color="@color/surface_cccccc" android:width="1dp" />
+            <solid android:color="@color/surface_b1b1b1" />
             <padding
                 android:left="5dp"
                 android:top="5dp"
@@ -30,8 +30,8 @@
     <item android:state_enabled="false">
         <shape android:shape="rectangle">
             <corners android:radius="30dp" />
-            <stroke android:color="#cccccc" android:width="1dp" />
-            <solid android:color="#E4E4E4" />
+            <stroke android:color="@color/surface_cccccc" android:width="1dp" />
+            <solid android:color="@color/surface_e4e4e4" />
             <padding
                 android:left="5dp"
                 android:top="5dp"
@@ -43,8 +43,8 @@
     <item android:state_enabled="true">
         <shape android:shape="rectangle">
             <corners android:radius="30dp" />
-            <stroke android:color="#cccccc" android:width="1dp" />
-            <solid android:color="#ffffff" />
+            <stroke android:color="@color/surface_cccccc" android:width="1dp" />
+            <solid android:color="@color/surface_ffffff" />
             <padding
                 android:left="5dp"
                 android:top="5dp"

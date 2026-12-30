@@ -78,7 +78,7 @@ public class LicenseUtils {
         LicenseListAdapter adapter = new LicenseListAdapter(context, licenses.toArray(new License[0]), selectedValue);
 
         Drawable icon = context.getDrawable(R.drawable.baseline_help_outline_black_24);
-        icon.mutate().setColorFilter(Color.parseColor("#5d5e5f"), PorterDuff.Mode.SRC_IN);
+        icon.mutate().setColorFilter(context.getResources().getColor(R.color.content_5d5e5f), PorterDuff.Mode.SRC_IN);
         helper.selection(context.getString(title), adapter, (dialog, position) -> cb.onLicenseChosen(licenses.get(position)), icon, v -> {
             // Show about licenses screen
             Intent intent = new Intent(context, AboutLicensesActivity.class);

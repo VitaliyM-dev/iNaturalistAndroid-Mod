@@ -248,7 +248,7 @@ public class ProjectSelectorActivity extends AppCompatActivity implements OnItem
 
         final Intent intent = getIntent();
         mApp = (INaturalistApp)getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.project_selector);
         
@@ -533,7 +533,7 @@ public class ProjectSelectorActivity extends AppCompatActivity implements OnItem
                     if (mIsConfirmation) {
                         view.findViewById(R.id.project_selected_icon).setVisibility(View.VISIBLE);
                         view.findViewById(R.id.project_unselected_icon).setVisibility(View.GONE);
-                        view.setBackgroundColor(Color.parseColor("#f1f6e8"));
+                        view.setBackgroundColor(getResources().getColor(R.color.tip_background_projects));
 
                         // Show the project fields
                         TableLayout projectFieldsTable = (TableLayout) view.findViewById(R.id.project_fields);
@@ -617,7 +617,7 @@ public class ProjectSelectorActivity extends AppCompatActivity implements OnItem
                     if (mIsConfirmation) {
                         view.findViewById(R.id.project_selected_icon).setVisibility(View.GONE);
                         view.findViewById(R.id.project_unselected_icon).setVisibility(View.VISIBLE);
-                        view.setBackgroundColor(Color.parseColor("#ffffff"));
+                        view.setBackgroundColor(getResources().getColor(R.color.surface_ffffff));
                     } else {
                         ImageView projectSelected = (ImageView) view.findViewById(R.id.project_selected);
                         projectSelected.setImageResource(android.R.color.transparent);

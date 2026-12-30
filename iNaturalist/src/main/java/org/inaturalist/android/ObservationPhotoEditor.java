@@ -61,7 +61,7 @@ public class ObservationPhotoEditor extends AppCompatActivity implements UCropFr
 
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
         
         setContentView(R.layout.observation_photo_editor);
 
@@ -84,7 +84,7 @@ public class ObservationPhotoEditor extends AppCompatActivity implements UCropFr
         options.setCompressionFormat(Bitmap.CompressFormat.JPEG);
         options.setFreeStyleCropEnabled(true);
         options.setAllowedGestures(UCropActivity.SCALE, UCropActivity.NONE, UCropActivity.SCALE);
-        options.setToolbarColor(Color.parseColor("#FFFFFF"));
+        options.setToolbarColor(getResources().getColor(R.color.surface_ffffff));
         options.setActiveWidgetColor(Color.parseColor("#74AC00"));
         options.setStatusBarColor(Color.parseColor("#74AC00"));
         options.setToolbarWidgetColor(Color.parseColor("#FFFFFF"));
@@ -93,7 +93,7 @@ public class ObservationPhotoEditor extends AppCompatActivity implements UCropFr
         options.setCropGridRowCount(1);
         options.setShowCropGrid(false);
         options.setActiveControlsWidgetColor(Color.parseColor("#74AC00"));
-        options.setRootViewBackgroundColor(Color.parseColor("#FFFFFF"));
+        options.setRootViewBackgroundColor(getResources().getColor(R.color.surface_ffffff));
         options.setToolbarCancelDrawable(R.drawable.ic_arrow_back_white);
 
         uCrop = uCrop.withOptions(options);
@@ -111,11 +111,11 @@ public class ObservationPhotoEditor extends AppCompatActivity implements UCropFr
     }
 
     public void setupViews(Bundle args) {
-        mStatusBarColor = Color.parseColor("#FFFFFF");
-        mToolbarColor = Color.parseColor("#FFFFFF");
+        mStatusBarColor = getResources().getColor(R.color.surface_ffffff);
+        mToolbarColor = getResources().getColor(R.color.surface_ffffff);
         mToolbarCancelDrawable = args.getInt(UCrop.Options.EXTRA_UCROP_WIDGET_CANCEL_DRAWABLE, com.yalantis.ucrop.R.drawable.ucrop_ic_cross);
         mToolbarCropDrawable = args.getInt(UCrop.Options.EXTRA_UCROP_WIDGET_CROP_DRAWABLE, com.yalantis.ucrop.R.drawable.ucrop_ic_done);
-        mToolbarWidgetColor = Color.parseColor("#000000");
+        mToolbarWidgetColor = getResources().getColor(R.color.content_000000);
         mToolbarTitle = args.getString(UCrop.Options.EXTRA_UCROP_TITLE_TEXT_TOOLBAR);
         mToolbarTitle = mToolbarTitle != null ? mToolbarTitle : getResources().getString(R.string.ucrop_label_edit_photo);
 
@@ -206,14 +206,14 @@ public class ObservationPhotoEditor extends AppCompatActivity implements UCropFr
         mToolbar.setTitleTextColor(mToolbarWidgetColor);
         mToolbar.setVisibility(View.VISIBLE);
         final TextView toolbarTitle = mToolbar.findViewById(R.id.toolbar_title);
-        toolbarTitle.setTextColor(Color.parseColor("#000000"));
+        toolbarTitle.setTextColor(getResources().getColor(R.color.content_000000));
         toolbarTitle.setText(mToolbarTitle);
 
         // Color buttons inside the Toolbar
         Drawable stateButtonDrawable = ContextCompat.getDrawable(getBaseContext(), mToolbarCancelDrawable);
         if (stateButtonDrawable != null) {
             stateButtonDrawable.mutate();
-            stateButtonDrawable.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_ATOP);
+            stateButtonDrawable.setColorFilter(getResources().getColor(R.color.content_000000), PorterDuff.Mode.SRC_ATOP);
             mToolbar.setNavigationIcon(stateButtonDrawable);
         }
 

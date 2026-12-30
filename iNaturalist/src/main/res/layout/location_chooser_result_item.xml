@@ -26,7 +26,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="18sp"
-            android:textColor="#000000"
+            android:textColor="@color/content_000000"
             android:maxLines="1"
             android:ellipsize="end"
             android:text="TextView" />
@@ -36,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="14sp"
-            android:textColor="#61000000"
+            android:textColor="@color/content_61000000"
             android:maxLines="1"
             android:ellipsize="end"
             android:text="@string/location_coords" />
@@ -46,7 +46,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="14sp"
-            android:textColor="#61000000"
+            android:textColor="@color/content_61000000"
             android:maxLines="1"
             android:ellipsize="end"
             android:text="@string/location_coords" />

@@ -50,7 +50,7 @@ public class WebActivity extends BaseFragmentActivity {
         actionBar.setIcon(android.R.color.transparent);
 
         app = (INaturalistApp) getApplicationContext();
-        app.applyLocaleSettings(getBaseContext());
+        app.applyLocaleSettings(this);
 
         setContentView(R.layout.web);
         onDrawerCreate(savedInstanceState);

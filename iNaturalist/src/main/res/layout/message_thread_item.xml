@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#ffffff"
+    android:background="@color/surface_ffffff"
     >
     <RelativeLayout
-        android:background="#edeeef"
+        android:background="@color/surface_edeeef"
         android:layout_width="match_parent"
         android:layout_height="80dp">
 
@@ -45,7 +45,7 @@
             <TextView
                 android:id="@+id/user_name"
                 android:text="username"
-                android:textColor="#000000"
+                android:textColor="@color/content_000000"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:layout_width="wrap_content"
@@ -54,7 +54,7 @@
             <TextView
                 android:id="@+id/date"
                 android:text="January 2, 2020 6:02pm"
-                android:textColor="#393a3b"
+                android:textColor="@color/content_393a3b"
                 android:layout_marginTop="4dp"
                 android:textSize="12sp"
                 android:textDirection="locale"
@@ -68,10 +68,10 @@
         android:id="@+id/message"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#000000"
+        android:textColor="@color/content_000000"
         android:textSize="16sp"
         android:text="This is a message"
-        android:background="#ffffff"
+        android:background="@color/surface_ffffff"
         android:paddingStart="26dp"
         android:paddingEnd="26dp"
         android:paddingTop="14dp"

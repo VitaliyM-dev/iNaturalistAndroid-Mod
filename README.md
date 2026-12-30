@@ -42,6 +42,9 @@ Both are on user profiles and on My Observations, next to the Identifications ta
 - A green **RG** badge marks research-grade observations, in both grid and list view.
 - The Observations tab opens in **grid view** by default. The grid/list button in the top bar still switches between them.
 
+### Dark mode
+- The app has a **dark theme**. By default it follows the device's setting. To always use one of them, choose **Settings → Theme**: *Same as device*, *Light* or *Dark*.
+
 ## Signing in
 
 The mod signs in with your iNaturalist **username (or email) and password**. **Sign in with Google doesn't work**, because iNaturalist only allows that for its own partner apps. If you normally use Google, set a password once with **Forgot your password?** on [iNaturalist.org](https://www.inaturalist.org/users/sign_in). Google sign-in keeps working in the official app and on the website.

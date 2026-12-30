@@ -82,7 +82,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/view_license"
-        android:textColor="#2e78b8"
+        android:textColor="@color/license_link"
         android:layout_marginTop="8dp"
         />
 

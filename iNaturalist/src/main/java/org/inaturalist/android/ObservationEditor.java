@@ -274,12 +274,12 @@ public class ObservationEditor extends Fragment {
     private void refreshProjectList() {
         if ((mProjectIds == null) || (mProjectIds.size() == 0)) {
             mProjectCount.setVisibility(View.GONE);
-            mProjectSelector.setTextColor(Color.parseColor("#8A000000"));
+            mProjectSelector.setTextColor(getResources().getColor(R.color.content_8a000000));
             mProjectSelector.setText(R.string.add_to_projects);
         } else {
             mProjectCount.setVisibility(View.VISIBLE);
             mProjectCount.setText(String.valueOf(mProjectIds.size()));
-            mProjectSelector.setTextColor(Color.parseColor("#000000"));
+            mProjectSelector.setTextColor(getResources().getColor(R.color.content_000000));
             mProjectSelector.setText(R.string.projects);
         }
     }
@@ -355,7 +355,7 @@ public class ObservationEditor extends Fragment {
         mCameraPhotos = new ArrayList<String>();
 
         mApp = (INaturalistApp) getActivity().getApplicationContext();
-        mApp.applyLocaleSettings(getActivity().getBaseContext());
+        mApp.applyLocaleSettings(getActivity());
 
         getActivity().setTitle(R.string.edit_observation);
         if (mHelper == null) {
@@ -1727,9 +1727,9 @@ public class ObservationEditor extends Fragment {
                             mObservation.observed_on = null;
                             mObservation.time_observed_at = null;
                             mObservedOnButton.setText(R.string.set_date);
-                            mObservedOnButton.setTextColor(Color.parseColor("#757575"));
+                            mObservedOnButton.setTextColor(getResources().getColor(R.color.content_757575));
                             mTimeObservedAtButton.setText(R.string.set_time);
-                            mTimeObservedAtButton.setTextColor(Color.parseColor("#757575"));
+                            mTimeObservedAtButton.setTextColor(getResources().getColor(R.color.content_757575));
                             mObservedOnStringTextView.setText("");
 
                             refreshMenuItems();
@@ -1748,7 +1748,7 @@ public class ObservationEditor extends Fragment {
                             mTimeSetByUser = null;
                             mObservation.time_observed_at = null;
                             mTimeObservedAtButton.setText(R.string.set_time);
-                            mTimeObservedAtButton.setTextColor(Color.parseColor("#757575"));
+                            mTimeObservedAtButton.setTextColor(getResources().getColor(R.color.content_757575));
 
                             if (mDateSetByUser != null) {
                                 // Just date set now
@@ -2111,23 +2111,23 @@ public class ObservationEditor extends Fragment {
         mDescriptionTextView.setText(mObservation.description);
         if (mObservation.observed_on == null) {
             mObservedOnButton.setText(getString(R.string.set_date));
-            mObservedOnButton.setTextColor(Color.parseColor("#757575"));
+            mObservedOnButton.setTextColor(getResources().getColor(R.color.content_757575));
         } else {
             mObservedOnButton.setText(mApp.shortFormatDate(mObservation.observed_on));
-            mObservedOnButton.setTextColor(Color.parseColor("#000000"));
+            mObservedOnButton.setTextColor(getResources().getColor(R.color.content_000000));
         }
         if (mObservation.observed_on_string != null) {
             mObservedOnStringTextView.setText(mObservation.observed_on_string);
-            mObservedOnStringTextView.setTextColor(Color.parseColor("#000000"));
+            mObservedOnStringTextView.setTextColor(getResources().getColor(R.color.content_000000));
             mDateSetByUser = mObservation.observed_on;
         }
         if (mObservation.time_observed_at == null) {
             mTimeObservedAtButton.setText(getString(R.string.set_time));
-            mTimeObservedAtButton.setTextColor(Color.parseColor("#757575"));
+            mTimeObservedAtButton.setTextColor(getResources().getColor(R.color.content_757575));
         } else {
             mTimeObservedAtButton.setText(mApp.shortFormatTime(mObservation.time_observed_at));
             mTimeSetByUser = mObservation.time_observed_at;
-            mTimeObservedAtButton.setTextColor(Color.parseColor("#000000"));
+            mTimeObservedAtButton.setTextColor(getResources().getColor(R.color.content_000000));
         }
 
         if ((mObservation.latitude != null) || (mObservation.private_latitude != null)) {
@@ -2159,10 +2159,10 @@ public class ObservationEditor extends Fragment {
 
         if ((mObservation.place_guess != null) || (mObservation.private_place_guess != null)) {
             mLocationGuess.setText(mObservation.private_place_guess != null ? mObservation.private_place_guess : mObservation.place_guess);
-            mLocationGuess.setTextColor(Color.parseColor("#000000"));
+            mLocationGuess.setTextColor(getResources().getColor(R.color.content_000000));
         } else {
             mLocationGuess.setText(getString(R.string.set_location));
-            mLocationGuess.setTextColor(Color.parseColor("#757575"));
+            mLocationGuess.setTextColor(getResources().getColor(R.color.content_757575));
         }
     }
 
@@ -2292,7 +2292,7 @@ public class ObservationEditor extends Fragment {
                     date = new Timestamp(System.currentTimeMillis());
                 }
                 mObservedOnStringTextView.setText(mApp.formatDatetimeISONoTimezone(date));
-                mObservedOnStringTextView.setTextColor(Color.parseColor("#000000"));
+                mObservedOnStringTextView.setTextColor(getResources().getColor(R.color.content_000000));
                 mObservedOnButton.setText(mApp.shortFormatDate(date));
             } catch (ParseException dateTimeException) {
                 date = new Timestamp(year - 1900, month, day, 0, 0, 0, 0);
@@ -2300,12 +2300,12 @@ public class ObservationEditor extends Fragment {
                     date = new Timestamp(System.currentTimeMillis());
                 }
                 mObservedOnStringTextView.setText(mApp.formatDate(date));
-                mObservedOnStringTextView.setTextColor(Color.parseColor("#000000"));
+                mObservedOnStringTextView.setTextColor(getResources().getColor(R.color.content_000000));
                 mObservedOnButton.setText(mApp.shortFormatDate(date));
             }
 
             mDateSetByUser = date;
-            mObservedOnButton.setTextColor(Color.parseColor("#000000"));
+            mObservedOnButton.setTextColor(getResources().getColor(R.color.content_000000));
 
             refreshMenuItems();
             AnalyticsClient.getInstance().logEvent(AnalyticsClient.EVENT_NAME_OBS_DATE_CHANGED);
@@ -2341,9 +2341,9 @@ public class ObservationEditor extends Fragment {
                 datetime = new Timestamp(System.currentTimeMillis());
             }
             mObservedOnStringTextView.setText(mApp.formatDatetimeISONoTimezone(datetime));
-            mObservedOnStringTextView.setTextColor(Color.parseColor("#000000"));
+            mObservedOnStringTextView.setTextColor(getResources().getColor(R.color.content_000000));
             mTimeObservedAtButton.setText(mApp.shortFormatTime(datetime));
-            mTimeObservedAtButton.setTextColor(Color.parseColor("#000000"));
+            mTimeObservedAtButton.setTextColor(getResources().getColor(R.color.content_000000));
             mTimeSetByUser = datetime;
 
             refreshMenuItems();
@@ -2621,7 +2621,7 @@ public class ObservationEditor extends Fragment {
         }
         if ((placeGuess != null) && (placeGuess.length() > 0)) {
             mLocationGuess.setText(placeGuess);
-            mLocationGuess.setTextColor(Color.parseColor("#000000"));
+            mLocationGuess.setTextColor(getResources().getColor(R.color.content_000000));
             if (mObservation.geoprivacy != null && (mObservation.geoprivacy.equals("private") || mObservation.geoprivacy.equals("obscured"))) {
                 mObservation.private_place_guess = placeGuess;
                 mObservation.place_guess = null;
@@ -2631,7 +2631,7 @@ public class ObservationEditor extends Fragment {
             }
         } else {
             mLocationGuess.setText(R.string.set_location);
-            mLocationGuess.setTextColor(Color.parseColor("#757575"));
+            mLocationGuess.setTextColor(getResources().getColor(R.color.content_757575));
             mObservation.place_guess = null;
             mObservation.private_place_guess = null;
         }
@@ -3838,9 +3838,9 @@ public class ObservationEditor extends Fragment {
                     mObservation.time_zone = mApp.getCurrentTimeZoneName();
 
                     mObservedOnStringTextView.setText(mApp.formatDatetimeISONoTimezone(timestamp));
-                    mObservedOnStringTextView.setTextColor(Color.parseColor("#000000"));
+                    mObservedOnStringTextView.setTextColor(getResources().getColor(R.color.content_000000));
                     mTimeObservedAtButton.setText(mApp.shortFormatTime(timestamp));
-                    mTimeObservedAtButton.setTextColor(Color.parseColor("#000000"));
+                    mTimeObservedAtButton.setTextColor(getResources().getColor(R.color.content_000000));
                     mDateSetByUser = timestamp;
                     mTimeSetByUser = timestamp;
                 } catch (ParseException e) {

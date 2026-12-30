@@ -1,5 +1,6 @@
 package org.inaturalist.android;
 
+import androidx.core.content.ContextCompat;
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.ContentUris;
@@ -818,7 +819,7 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
         actionBar.setTitle(R.string.observation);
 
         mApp = (INaturalistApp) getActivity().getApplicationContext();
-        mApp.applyLocaleSettings(getActivity().getBaseContext());
+        mApp.applyLocaleSettings(getActivity());
 
         mHelper = new ActivityHelper(getActivity());
 
@@ -1813,10 +1814,10 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
         tabWidget.getChildAt(1).findViewById(R.id.bottom_line).setVisibility(View.GONE);
         tabWidget.getChildAt(2).findViewById(R.id.bottom_line).setVisibility(View.GONE);
 
-        ((ImageView)tabWidget.getChildAt(0).findViewById(R.id.tab_icon)).setColorFilter(Color.parseColor("#757575"));
-        ((ImageView)tabWidget.getChildAt(1).findViewById(R.id.tab_icon)).setColorFilter(Color.parseColor("#757575"));
-        ((ImageView)tabWidget.getChildAt(2).findViewById(R.id.tab_icon)).setColorFilter(Color.parseColor("#757575"));
-        ((TextView)tabWidget.getChildAt(2).findViewById(R.id.count)).setTextColor(Color.parseColor("#757575"));
+        ((ImageView)tabWidget.getChildAt(0).findViewById(R.id.tab_icon)).setColorFilter(getResources().getColor(R.color.content_757575));
+        ((ImageView)tabWidget.getChildAt(1).findViewById(R.id.tab_icon)).setColorFilter(getResources().getColor(R.color.content_757575));
+        ((ImageView)tabWidget.getChildAt(2).findViewById(R.id.tab_icon)).setColorFilter(getResources().getColor(R.color.content_757575));
+        ((TextView)tabWidget.getChildAt(2).findViewById(R.id.count)).setTextColor(getResources().getColor(R.color.content_757575));
 
         int i = 0;
         if (tag.equals(VIEW_TYPE_INFO)) {
@@ -1940,7 +1941,7 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
         // TODO - "Observation is casual grade because the community voted that they cannot identify it from the photo."
         // TODO - "Observation needs finer identifications from the community to become "Research Grade" status.
 
-        int gray = Color.parseColor("#CBCBCB");
+        int gray = getResources().getColor(R.color.content_cbcbcb);
         int green = Color.parseColor("#8DBA30");
         if (dataQuality == DATA_QUALITY_CASUAL_GRADE) {
             mNeedsIdLine.setBackgroundColor(gray);
@@ -2065,7 +2066,7 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
         if ((userIconUrl != null) && (userIconUrl.length() > 0)) {
             Picasso.with(getActivity())
                     .load(userIconUrl)
-                    .placeholder(R.drawable.ic_account_circle_black_24dp)
+                    .placeholder(ContextCompat.getDrawable(getActivity(), R.drawable.ic_account_circle_black_24dp))
                     .fit()
                     .centerCrop()
                     .transform(new UserActivitiesAdapter.CircleTransform())
@@ -2384,7 +2385,7 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
             TextView nameView = new TextView(getActivity());
             nameView.setText(name);
             nameView.setTextSize(15);
-            nameView.setTextColor(Color.parseColor("#808080"));
+            nameView.setTextColor(getResources().getColor(R.color.content_808080));
             nameView.setTypeface(nameView.getTypeface(), android.graphics.Typeface.BOLD);
             nameView.setTextDirection(View.TEXT_DIRECTION_LOCALE);
             if (fieldId > 0) {
@@ -2400,7 +2401,7 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
             final TextView valueView = new TextView(getActivity());
             valueView.setText(displayValue);
             valueView.setTextSize(15);
-            valueView.setTextColor(Color.parseColor("#333333"));
+            valueView.setTextColor(getResources().getColor(R.color.content_333333));
             valueView.setTextDirection(View.TEXT_DIRECTION_LOCALE);
             valueView.setPadding(0, Math.round(2 * density), 0, 0);
 

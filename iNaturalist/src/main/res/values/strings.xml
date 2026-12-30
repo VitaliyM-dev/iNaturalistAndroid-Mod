@@ -1338,6 +1338,10 @@
     <string name="couldnt_load_favorites_tap_to_retry">Couldn\'t load the favorites. Tap to try again.</string>
     <string name="couldnt_load_calendar">Couldn\'t load the calendar</string>
     <string name="couldnt_load_calendar_tap_to_retry">Couldn\'t load the calendar. Tap to try again.</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Same as device</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
     <plurals name="x_observations">
         <item quantity="one">%1$s observation</item>
         <item quantity="other">%1$s observations</item>

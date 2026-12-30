@@ -6,7 +6,7 @@
     android:id="@+id/people_container"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
-    android:background="#F5F5F5"
+    android:background="@color/surface_f5f5f5"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
     >
     <ProgressBar
@@ -54,7 +54,7 @@
     <RelativeLayout
         android:id="@+id/people_list_header"
         android:layout_below="@id/filter_bar"
-        android:background="#DCDCDC"
+        android:background="@color/surface_dcdcdc"
         android:layout_width="match_parent"
         android:layout_height="33dp"
         android:paddingStart="15dp"
@@ -85,7 +85,7 @@
     <LinearLayout
         android:id="@+id/loading_more_results"
         android:padding="8dp"
-        android:background="#ffffff"
+        android:background="@color/surface_ffffff"
         android:orientation="horizontal"
         android:layout_alignParentBottom="true"
         android:visibility="gone"
@@ -104,7 +104,7 @@
         <TextView
             android:text="@string/loading"
             android:textSize="14sp"
-            android:textColor="#717171"
+            android:textColor="@color/content_717171"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
     </LinearLayout>

@@ -277,7 +277,7 @@ public class ExploreActivity extends BaseFragmentActivity {
 
         mHelper = new ActivityHelper(this);
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.explore);
 
@@ -628,7 +628,7 @@ public class ExploreActivity extends BaseFragmentActivity {
                 TextView tabNameText = (TextView) tab.getCustomView().findViewById(R.id.tab_name);
 
                 tabNameText.setTypeface(null, Typeface.BOLD);
-                tabNameText.setTextColor(Color.parseColor("#000000"));
+                tabNameText.setTextColor(getResources().getColor(R.color.content_000000));
 
                 mViewPager.setCurrentItem(tab.getPosition());
             }
@@ -639,7 +639,7 @@ public class ExploreActivity extends BaseFragmentActivity {
                 TextView tabNameText = (TextView) tabView.findViewById(R.id.tab_name);
 
                 tabNameText.setTypeface(null, Typeface.NORMAL);
-                tabNameText.setTextColor(Color.parseColor("#ACACAC"));
+                tabNameText.setTextColor(getResources().getColor(R.color.content_acacac));
             }
 
             @Override
@@ -1345,12 +1345,12 @@ public class ExploreActivity extends BaseFragmentActivity {
             mObservationsViewModeGrid.setSelected(true);
             mObservationsViewModeGrid.setColorFilter(Color.parseColor("#ffffff"));
             mObservationsViewModeMap.setSelected(false);
-            mObservationsViewModeMap.setColorFilter(Color.parseColor("#676767"));
+            mObservationsViewModeMap.setColorFilter(getResources().getColor(R.color.content_676767));
 
             mObservationsMapContainer.setVisibility(View.GONE);
         } else {
             mObservationsViewModeGrid.setSelected(false);
-            mObservationsViewModeGrid.setColorFilter(Color.parseColor("#676767"));
+            mObservationsViewModeGrid.setColorFilter(getResources().getColor(R.color.content_676767));
             mObservationsViewModeMap.setSelected(true);
             mObservationsViewModeMap.setColorFilter(Color.parseColor("#ffffff"));
             mLoadingObservationsGrid.setVisibility(View.GONE);
@@ -1395,7 +1395,7 @@ public class ExploreActivity extends BaseFragmentActivity {
         mRedoObservationsSearch.setVisibility(mMapMoved ? View.VISIBLE : View.GONE);
         mPerformingSearch.setVisibility(mLoadingNextResults[VIEW_TYPE_OBSERVATIONS] ? View.VISIBLE : View.GONE);
         mRedoObservationSearchIcon.setVisibility(mLoadingNextResults[VIEW_TYPE_OBSERVATIONS] ? View.GONE : View.VISIBLE);
-        mRedoObservationsSearchText.setTextColor(mLoadingNextResults[VIEW_TYPE_OBSERVATIONS] ? Color.parseColor("#8A000000") : Color.parseColor("#000000"));
+        mRedoObservationsSearchText.setTextColor(mLoadingNextResults[VIEW_TYPE_OBSERVATIONS] ? getResources().getColor(R.color.content_8a000000) : getResources().getColor(R.color.content_000000));
 
         mRedoObservationsSearch.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1418,7 +1418,7 @@ public class ExploreActivity extends BaseFragmentActivity {
 
                 mPerformingSearch.setVisibility(View.VISIBLE);
                 mRedoObservationSearchIcon.setVisibility(View.GONE);
-                mRedoObservationsSearchText.setTextColor(Color.parseColor("#8A000000"));
+                mRedoObservationsSearchText.setTextColor(getResources().getColor(R.color.content_8a000000));
             }
         });
 
@@ -1684,7 +1684,7 @@ public class ExploreActivity extends BaseFragmentActivity {
                                     mRedoObservationsSearch.setVisibility(View.VISIBLE);
 
                                     if ((mInitialLocationBounds == null) || !(mInitialLocationBounds.equals(mObservationsMap.getProjection().getVisibleRegion().latLngBounds))) {
-                                        mObservationsMapMyLocation.setColorFilter(Color.parseColor("#676767"));
+                                        mObservationsMapMyLocation.setColorFilter(getResources().getColor(R.color.content_676767));
                                     }
                                 }
 

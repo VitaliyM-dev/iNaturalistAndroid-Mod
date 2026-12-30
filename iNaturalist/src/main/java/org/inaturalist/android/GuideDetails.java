@@ -793,7 +793,7 @@ public class GuideDetails extends AppCompatActivity implements INaturalistApp.On
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         mApp = (INaturalistApp)getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.guide_details);
 

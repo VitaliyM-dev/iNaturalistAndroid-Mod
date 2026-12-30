@@ -32,7 +32,7 @@ public class DebugSettingsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
         setContentView(R.layout.debug_settings);
         setTitle(R.string.debug_settings);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

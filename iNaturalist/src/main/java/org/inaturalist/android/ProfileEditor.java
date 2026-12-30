@@ -226,7 +226,7 @@ public class ProfileEditor extends AppCompatActivity {
 
         final Intent intent = getIntent();
         mApp = (INaturalistApp)getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.edit_profile);
 
@@ -260,7 +260,9 @@ public class ProfileEditor extends AppCompatActivity {
         mUserPic.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                new BottomSheet.Builder(ProfileEditor.this).sheet(mUserIconUrl != null ? R.menu.profile_editor_photo_menu : R.menu.profile_editor_no_photo_menu).listener(new DialogInterface.OnClickListener() {
+                BottomSheet.Builder builder = new BottomSheet.Builder(ProfileEditor.this);
+                if (getResources().getBoolean(R.bool.is_dark_theme)) builder.darkTheme();
+                builder.sheet(mUserIconUrl != null ? R.menu.profile_editor_photo_menu : R.menu.profile_editor_no_photo_menu).listener(new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         Intent intent;

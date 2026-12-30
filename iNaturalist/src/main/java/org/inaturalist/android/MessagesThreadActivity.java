@@ -92,7 +92,7 @@ public class MessagesThreadActivity extends AppCompatActivity {
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         mApp = (INaturalistApp)getApplication();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.messages_thread);
 
@@ -415,7 +415,7 @@ public class MessagesThreadActivity extends AppCompatActivity {
                             new int[]{android.R.attr.state_checked}
                     },
                     new int[]{
-                            Color.DKGRAY, getResources().getColor(R.color.inatapptheme_color)
+                            getResources().getColor(R.color.content_444444), getResources().getColor(R.color.inatapptheme_color)
                     }
             );
             radioButton.setSupportButtonTintList(colorStateList);

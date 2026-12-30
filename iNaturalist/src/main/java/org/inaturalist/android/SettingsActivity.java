@@ -20,7 +20,7 @@ public class SettingsActivity extends BaseFragmentActivity {
         super.onCreate(savedInstanceState);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.settings);
         setTitle(R.string.settings);

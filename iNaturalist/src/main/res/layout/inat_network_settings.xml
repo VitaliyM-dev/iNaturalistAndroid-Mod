@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView android:layout_height="match_parent" android:layout_width="match_parent"
-    android:background="#F5F5F5"
+    android:background="@color/surface_f5f5f5"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
 <LinearLayout
@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:text="@string/inat_network_description"
         android:textSize="16sp"
-        android:textColor="#8B8B8B"
+        android:textColor="@color/content_8b8b8b"
         android:layout_marginTop="20dp"
         android:layout_marginStart="15dp"
         android:layout_marginEnd="15dp"
@@ -37,7 +37,7 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:src="@drawable/ic_open_in_new_black_24dp"
-                android:tint="#696969"
+                android:tint="@color/content_696969"
                 android:layout_marginEnd="5dp"
                 android:importantForAccessibility="no"
                 />
@@ -48,7 +48,7 @@
                 android:text="@string/more_info"
                 android:gravity="center_vertical"
                 android:textSize="16sp"
-                android:textColor="#89000000"
+                android:textColor="@color/content_89000000"
                 android:textStyle="bold"
                 />
         </LinearLayout>
@@ -57,7 +57,7 @@
     <View
         android:layout_marginTop="20dp"
         android:layout_marginBottom="20dp"
-        android:background="#CCCCCC"
+        android:background="@color/surface_cccccc"
         android:layout_width="match_parent"
         android:layout_height="1px" />
 

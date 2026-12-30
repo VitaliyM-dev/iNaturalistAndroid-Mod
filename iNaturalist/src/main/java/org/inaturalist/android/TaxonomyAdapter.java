@@ -1,6 +1,7 @@
 package org.inaturalist.android;
 
 
+import androidx.core.content.ContextCompat;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.util.Log;
@@ -188,7 +189,7 @@ class TaxonomyAdapter extends ArrayAdapter<String> {
                     .load(defaultPhoto.optString("square_url"))
                     .fit()
                     .centerCrop()
-                    .placeholder(TaxonUtils.observationIcon(taxon))
+                    .placeholder(ContextCompat.getDrawable(mContext, TaxonUtils.observationIcon(taxon)))
                     .into(taxonPhoto);
         } else {
             taxonPhoto.setImageResource(R.drawable.iconic_taxon_unknown);

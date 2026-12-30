@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView android:layout_height="match_parent" android:layout_width="match_parent"
-    android:background="#F5F5F5"
+    android:background="@color/surface_f5f5f5"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
     <LinearLayout
@@ -14,7 +14,7 @@
 
         <View
             android:id="@+id/separator"
-            android:background="#cccccc"
+            android:background="@color/surface_cccccc"
             android:layout_width="match_parent"
             android:layout_marginBottom="5dp"
             android:layout_height="1dp" />
@@ -29,7 +29,7 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:src="@drawable/ic_info_outline_black_24dp"
-                android:tint="#616060"
+                android:tint="@color/content_616060"
                 android:layout_marginEnd="20dp"
                 android:importantForAccessibility="no"
                 />
@@ -43,7 +43,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/third_party_data_sharing_notes1"
                     android:textSize="14sp"
-                    android:textColor="#616060"
+                    android:textColor="@color/content_616060"
                     android:layout_marginBottom="12dp"
                     />
                 <TextView
@@ -52,7 +52,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/third_party_data_sharing_notes2"
                     android:textSize="14sp"
-                    android:textColor="#616060"
+                    android:textColor="@color/content_616060"
                     android:layout_marginBottom="8dp"
                     />
                 <TextView
@@ -61,7 +61,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/third_party_data_sharing_notes3"
                     android:textSize="14sp"
-                    android:textColor="#616060"
+                    android:textColor="@color/content_616060"
                     android:layout_marginBottom="8dp"
                     />
                 <TextView
@@ -70,7 +70,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/third_party_data_sharing_notes4"
                     android:textSize="14sp"
-                    android:textColor="#616060"
+                    android:textColor="@color/content_616060"
                     android:layout_marginBottom="8dp"
                     />
 

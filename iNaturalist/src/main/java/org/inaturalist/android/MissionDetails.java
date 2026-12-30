@@ -119,7 +119,7 @@ public class MissionDetails extends AppCompatActivity implements AppBarLayout.On
 
         mHelper = new ActivityHelper(this);
         mApp = (INaturalistApp)getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         AnalyticsClient.getInstance().logEvent(AnalyticsClient.EVENT_NAME_MISSION_DETAILS);
 
@@ -323,8 +323,8 @@ public class MissionDetails extends AppCompatActivity implements AppBarLayout.On
         }
 
         mCollapsingToolbar.setExpandedTitleColor(getResources().getColor(android.R.color.transparent));
-        mCollapsingToolbar.setCollapsedTitleTextColor(Color.parseColor("#000000"));
-        mCollapsingToolbar.setBackgroundColor(Color.parseColor("#FFFFFF"));
+        mCollapsingToolbar.setCollapsedTitleTextColor(getResources().getColor(R.color.content_000000));
+        mCollapsingToolbar.setBackgroundColor(getResources().getColor(R.color.surface_ffffff));
 
 
         if (mApp.getShowScientificNameFirst()) {
@@ -512,7 +512,7 @@ public class MissionDetails extends AppCompatActivity implements AppBarLayout.On
             if (!mTaxonNameHidden) {
                 startAlphaAnimation(mMissionBackground, 100, View.INVISIBLE);
                 Drawable upArrow = getResources().getDrawable(R.drawable.ic_arrow_back);
-                upArrow.setColorFilter(Color.parseColor("#7A7A7A"), PorterDuff.Mode.SRC_ATOP);
+                upArrow.setColorFilter(getResources().getColor(R.color.content_7a7a7a), PorterDuff.Mode.SRC_ATOP);
                 getSupportActionBar().setHomeAsUpIndicator(upArrow);
                 mTaxonNameHidden = true;
             }

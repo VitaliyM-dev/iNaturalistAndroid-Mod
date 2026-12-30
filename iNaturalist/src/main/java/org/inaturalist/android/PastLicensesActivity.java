@@ -22,7 +22,7 @@ public class PastLicensesActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.past_licenses);
         setTitle(R.string.change_existing_licenses);

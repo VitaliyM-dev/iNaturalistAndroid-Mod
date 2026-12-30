@@ -44,7 +44,7 @@ public class CreditsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
         setContentView(R.layout.credits);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

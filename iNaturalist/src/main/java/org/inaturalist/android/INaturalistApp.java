@@ -76,6 +76,8 @@ import android.os.LocaleList;
 import android.os.SystemClock;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 import androidx.core.text.TextUtilsCompat;
 import androidx.multidex.MultiDex;
 import androidx.multidex.MultiDexApplication;
@@ -179,6 +181,11 @@ public class INaturalistApp extends MultiDexApplication implements OnMapsSdkInit
         }
     }
 
+    // Values of the theme setting (see theme_values in constants.xml)
+    public static final String THEME_SYSTEM = "system";
+    public static final String THEME_LIGHT = "light";
+    public static final String THEME_DARK = "dark";
+
     public interface INotificationCallback {
     	public void onNotification(String title, String content);
     }
@@ -237,6 +244,8 @@ public class INaturalistApp extends MultiDexApplication implements OnMapsSdkInit
 
         // Initialize the logger
         LoggingUtils.initializeLogger(this);
+
+        applyThemePreference();
 
         MapsInitializer.initialize(getApplicationContext(), MapsInitializer.Renderer.LATEST, this);
 
@@ -720,6 +729,34 @@ public class INaturalistApp extends MultiDexApplication implements OnMapsSdkInit
         settingsEditor.apply();
     }
 
+    /** Returns the theme chosen by the user: THEME_SYSTEM, THEME_LIGHT or THEME_DARK */
+    public String getThemePreference() {
+        return getPrefs().getString("theme", THEME_SYSTEM);
+    }
+
+    /** Saves the theme and applies it to all open activities (by re-creating them) */
+    public void setThemePreference(String value) {
+        getPrefs().edit().putString("theme", value).apply();
+        applyThemePreference();
+    }
+
+    private void applyThemePreference() {
+        int nightMode;
+
+        switch (getThemePreference()) {
+            case THEME_LIGHT:
+                nightMode = AppCompatDelegate.MODE_NIGHT_NO;
+                break;
+            case THEME_DARK:
+                nightMode = AppCompatDelegate.MODE_NIGHT_YES;
+                break;
+            default:
+                nightMode = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
+        }
+
+        AppCompatDelegate.setDefaultNightMode(nightMode);
+    }
+
 	public boolean getAutoSync() {
     	SharedPreferences settings = getPrefs();
         return settings.getBoolean("pref_auto_sync", true);
@@ -1005,12 +1042,13 @@ public class INaturalistApp extends MultiDexApplication implements OnMapsSdkInit
     	}
     }
 
-    public int getColorResourceByName(String aString) {
+    /** Pass the activity's context, so the color matches its theme (light/dark) */
+    public int getColorResourceByName(Context context, String aString) {
     	int resId = getResourceIdByName(aString, "color");
     	if (resId == 0) {
     		return 0;
     	} else {
-    		return getResources().getColor(resId);
+    		return ContextCompat.getColor(context, resId);
     	}
     }
 

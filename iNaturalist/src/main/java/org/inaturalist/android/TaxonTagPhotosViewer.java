@@ -57,7 +57,7 @@ public class TaxonTagPhotosViewer extends AppCompatActivity {
 		actionBar.setLogo(R.drawable.up_icon);
 
 		mApp = (INaturalistApp) getApplicationContext();
-		mApp.applyLocaleSettings(getBaseContext());
+		mApp.applyLocaleSettings(this);
 
 		setContentView(R.layout.observation_photos);
 

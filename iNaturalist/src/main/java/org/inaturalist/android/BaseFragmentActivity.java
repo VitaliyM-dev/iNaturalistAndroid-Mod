@@ -663,7 +663,7 @@ public class BaseFragmentActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         mApp = (INaturalistApp) getApplication();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         super.onCreate(savedInstanceState);
     }
@@ -927,7 +927,7 @@ public class BaseFragmentActivity extends AppCompatActivity {
                     // User locale changed (server-side)
                     Logger.tag(TAG).debug(String.format("Restarting app - locale changed from %s to %s", oldLocale, newLocale));
                     editor.putString("pref_locale", newLocale);
-                    mApp.applyLocaleSettings(getBaseContext());
+                    mApp.applyLocaleSettings(BaseFragmentActivity.this);
                     shouldRestart = true;
                 }
             }

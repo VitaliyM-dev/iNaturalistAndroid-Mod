@@ -19,7 +19,7 @@ public class AboutActivity extends BaseFragmentActivity {
         super.onCreate(savedInstanceState);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.about);
         setTitle(R.string.about_this_app);

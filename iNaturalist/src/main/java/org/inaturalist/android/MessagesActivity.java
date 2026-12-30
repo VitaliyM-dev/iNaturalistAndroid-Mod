@@ -73,7 +73,7 @@ public class MessagesActivity extends BaseFragmentActivity implements MessageAda
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         mApp = (INaturalistApp)getApplication();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.messages);
 	    onDrawerCreate(savedInstanceState);

@@ -43,6 +43,6 @@
         android:paddingTop="100dp"
         android:paddingEnd="42dp"
         android:paddingBottom="40dp"
-        android:textColor="#8a000000"
+        android:textColor="@color/content_8a000000"
         android:textSize="18sp" />
 </merge>

@@ -58,7 +58,7 @@ public class MissionsGridActivity extends AppCompatActivity {
         Intent intent = getIntent();
 
         mApp = (INaturalistApp)getApplication();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.missions_grid);
 

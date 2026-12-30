@@ -64,7 +64,7 @@
         <RelativeLayout
             android:id="@+id/top_side_menu_bar"
             android:padding="5dp"
-            android:background="#ffe0e0e2"
+            android:background="@color/surface_e0e0e2"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content">
             <Button
@@ -96,7 +96,7 @@
             android:layout_below="@id/top_side_menu_bar"
             android:layout_width="fill_parent"
             android:layout_height="match_parent"
-            android:background="#FFFFFF"
+            android:background="@color/surface_ffffff"
             android:choiceMode="none"
             android:listSelector="@android:color/transparent"
             />

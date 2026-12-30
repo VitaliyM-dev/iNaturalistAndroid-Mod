@@ -33,7 +33,7 @@ public class ThirdPartyDataSharingActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.third_party_data_sharing);
         setTitle(R.string.third_party_data_sharing);

@@ -26,7 +26,7 @@ public class DefaultLicensesActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.default_licenses);
         setTitle(R.string.default_licenses);

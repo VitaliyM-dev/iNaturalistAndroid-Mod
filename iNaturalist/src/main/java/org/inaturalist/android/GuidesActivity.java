@@ -44,7 +44,7 @@ public class GuidesActivity extends BaseFragmentActivity implements OnTabChangeL
         super.onCreate(savedInstanceState);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.guides);
 	    onDrawerCreate(savedInstanceState);
@@ -108,11 +108,11 @@ public class GuidesActivity extends BaseFragmentActivity implements OnTabChangeL
         TabWidget tabWidget = mTabHost.getTabWidget();
         for (int i = 0; i < 3; i++) {
             tabWidget.getChildAt(i).findViewById(R.id.bottom_line).setVisibility(View.GONE);
-            ((TextView) tabWidget.getChildAt(i).findViewById(R.id.tab_title)).setTextColor(Color.parseColor("#84000000"));
+            ((TextView) tabWidget.getChildAt(i).findViewById(R.id.tab_title)).setTextColor(getResources().getColor(R.color.content_84000000));
         }
 
         tabWidget.getChildAt(pos).findViewById(R.id.bottom_line).setVisibility(View.VISIBLE);
-        ((TextView)tabWidget.getChildAt(pos).findViewById(R.id.tab_title)).setTextColor(Color.parseColor("#000000"));
+        ((TextView)tabWidget.getChildAt(pos).findViewById(R.id.tab_title)).setTextColor(getResources().getColor(R.color.content_000000));
 
         if (mPageAdapter != null) {
             ((BaseTab) mPageAdapter.getItem(pos)).loadProjects();

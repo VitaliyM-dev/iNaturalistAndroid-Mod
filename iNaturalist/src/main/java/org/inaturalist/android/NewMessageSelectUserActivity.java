@@ -60,7 +60,7 @@ public class NewMessageSelectUserActivity extends AppCompatActivity implements U
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         mApp = (INaturalistApp)getApplication();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.new_message_select_user);
 

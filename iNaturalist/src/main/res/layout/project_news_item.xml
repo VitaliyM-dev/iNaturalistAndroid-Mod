@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:text="Project name"
         android:textSize="12sp"
-        android:textColor="#808080"
+        android:textColor="@color/content_808080"
         android:layout_toEndOf="@id/project_pic"
         android:layout_marginStart="6dp"
         android:layout_marginTop="2dp"
@@ -33,7 +33,7 @@
         android:layout_height="wrap_content"
         android:text="2m"
         android:textSize="12sp"
-        android:textColor="#808080"
+        android:textColor="@color/content_808080"
         android:layout_alignParentEnd="true"
         android:layout_alignParentTop="true"
         />
@@ -68,7 +68,7 @@
             android:layout_height="wrap_content"
             android:text="News title"
             android:textSize="18sp"
-            android:textColor="#000000"
+            android:textColor="@color/content_000000"
             />
 
         <TextView
@@ -79,7 +79,7 @@
             android:ellipsize="end"
             android:text="some news content"
             android:textSize="16sp"
-            android:textColor="#808080"
+            android:textColor="@color/content_808080"
             android:layout_marginTop="0dp"
             />
     </LinearLayout>

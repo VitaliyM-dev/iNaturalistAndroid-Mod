@@ -87,7 +87,7 @@ public class IdentificationActivity extends AppCompatActivity {
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.new_identification);
 

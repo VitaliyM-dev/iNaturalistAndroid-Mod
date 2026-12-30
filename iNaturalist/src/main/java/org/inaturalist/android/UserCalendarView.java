@@ -324,7 +324,7 @@ public class UserCalendarView extends FrameLayout {
             cell.setGravity(Gravity.CENTER);
             cell.setTextSize(textSizeSp);
             cell.setMaxLines(1);
-            cell.setTextColor(Color.parseColor("#8A8A8A"));
+            cell.setTextColor(getResources().getColor(R.color.content_8a8a8a));
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, 1);
             int margin = dpToPx(1);
             params.setMargins(margin, margin, margin, margin);
@@ -366,7 +366,7 @@ public class UserCalendarView extends FrameLayout {
 
                 if (count == null) {
                     cell.setBackground(null);
-                    cell.setTextColor(Color.parseColor("#8A8A8A"));
+                    cell.setTextColor(getResources().getColor(R.color.content_8a8a8a));
                     cell.setTypeface(Typeface.DEFAULT);
                     cell.setContentDescription(null);
                     cell.setOnClickListener(null);
@@ -375,13 +375,13 @@ public class UserCalendarView extends FrameLayout {
                     total += count;
                     // More observations - darker shade. Logarithmic, since most days have just a few.
                     double shade = Math.min(1, Math.log(count + 1) / Math.log(MAX_SHADE_COUNT + 1));
-                    int color = ColorUtils.blendARGB(Color.parseColor("#E2EAD1"),
+                    int color = ColorUtils.blendARGB(ContextCompat.getColor(getContext(), R.color.inatapptheme_color_highlighted_grid_items),
                             ContextCompat.getColor(getContext(), R.color.inatapptheme_color), (float) shade);
                     GradientDrawable background = new GradientDrawable();
                     background.setCornerRadius(dpToPx(6));
                     background.setColor(color);
                     cell.setBackground(background);
-                    cell.setTextColor(shade > 0.7 ? Color.WHITE : Color.BLACK);
+                    cell.setTextColor(shade > 0.7 ? Color.WHITE : ContextCompat.getColor(getContext(), R.color.content_000000));
                     cell.setTypeface(Typeface.DEFAULT_BOLD);
                     cell.setContentDescription(fullDate.format(calendar.getTime()) + ", " + formatObservationCount(count));
                     cell.setOnClickListener(view -> openDay(month, day));

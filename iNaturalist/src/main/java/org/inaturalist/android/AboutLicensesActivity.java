@@ -24,7 +24,7 @@ public class AboutLicensesActivity extends AppCompatActivity {
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         mApp = (INaturalistApp)getApplication();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.about_licenses);
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:background="#ffffff"
+    android:background="@color/surface_ffffff"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent">
 
@@ -20,7 +20,7 @@
             android:visibility="gone"
             android:drawableStart="@drawable/ic_fa_search"
             android:drawablePadding="5dp"
-            android:background="#EBEBEB"
+            android:background="@color/surface_ebebeb"
             android:padding="10dp"
             android:hint="@string/search_projects" />
 

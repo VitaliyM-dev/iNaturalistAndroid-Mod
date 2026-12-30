@@ -1,6 +1,7 @@
 package org.inaturalist.android;
 
 
+import androidx.core.content.ContextCompat;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
@@ -79,7 +80,7 @@ class TaxonAdapter extends ArrayAdapter<String> {
                 Picasso.with(mContext)
                         .load(defaultPhoto.getString("medium_url"))
                         .transform(new RoundedCornersTransformation(3, 0))
-                        .placeholder(TaxonUtils.observationIcon(item))
+                        .placeholder(ContextCompat.getDrawable(mContext, TaxonUtils.observationIcon(item)))
                         .fit()
                         .into(idPic);
             } else {

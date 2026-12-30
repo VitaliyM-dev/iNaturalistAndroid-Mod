@@ -5,7 +5,7 @@
     android:paddingStart="21dp"
     android:paddingBottom="15dp"
     android:paddingEnd="21dp"
-    android:background="#edeeef"
+    android:background="@color/surface_edeeef"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -33,7 +33,7 @@
 
         <TextView
             android:text="@string/subject"
-            android:textColor="#000000"
+            android:textColor="@color/content_000000"
             android:textSize="16sp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
@@ -53,7 +53,7 @@
 
         <TextView
             android:text="@string/body"
-            android:textColor="#000000"
+            android:textColor="@color/content_000000"
             android:textSize="16sp"
             android:layout_marginTop="15dp"
             android:layout_width="wrap_content"

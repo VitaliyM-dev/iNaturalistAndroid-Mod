@@ -26,7 +26,7 @@
                 android:layout_height="69dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_mode_edit_gray_24dp"
-                android:tint="#2c2c2c"
+                android:tint="@color/content_2c2c2c"
                 android:contentDescription="@string/no_photo"
                 android:background="@drawable/circular_bottom_menu_icon" />
             <TextView
@@ -37,7 +37,7 @@
                 android:layout_width="101dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textColor="#161616"
+                android:textColor="@color/content_161616"
                 android:layout_marginTop="12dp"
                 android:text="@string/no_photo"
                 />
@@ -68,7 +68,7 @@
                 android:layout_width="101dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textColor="#161616"
+                android:textColor="@color/content_161616"
                 android:layout_marginTop="12dp"
                 android:text="@string/camera"
                 />
@@ -88,7 +88,7 @@
                 android:layout_height="69dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_image_gray_24dp"
-                android:tint="#2c2c2c"
+                android:tint="@color/content_2c2c2c"
                 android:contentDescription="@string/upload_photo"
                 android:background="@drawable/circular_bottom_menu_icon" />
             <TextView
@@ -99,7 +99,7 @@
                 android:layout_width="101dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textColor="#161616"
+                android:textColor="@color/content_161616"
                 android:layout_marginTop="12dp"
                 android:text="@string/upload_photo"
                 />
@@ -119,7 +119,7 @@
                 android:layout_height="69dp"
                 android:layout_gravity="center"
                 android:src="@drawable/baseline_mic_black_36"
-                android:tint="#2c2c2c"
+                android:tint="@color/content_2c2c2c"
                 android:contentDescription="@string/record_sound"
                 android:background="@drawable/circular_bottom_menu_icon" />
             <TextView
@@ -130,7 +130,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:gravity="center"
-                android:textColor="#161616"
+                android:textColor="@color/content_161616"
                 android:layout_marginTop="12dp"
                 android:text="@string/record_sound"
                 />
@@ -150,7 +150,7 @@
                 android:layout_height="69dp"
                 android:layout_gravity="center"
                 android:src="@drawable/sound_menu"
-                android:tint="#2c2c2c"
+                android:tint="@color/content_2c2c2c"
                 android:contentDescription="@string/upload_sound"
                 android:background="@drawable/circular_bottom_menu_icon" />
             <TextView
@@ -161,7 +161,7 @@
                 android:layout_width="101dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textColor="#161616"
+                android:textColor="@color/content_161616"
                 android:layout_marginTop="12dp"
                 android:text="@string/upload_sound"
                 />

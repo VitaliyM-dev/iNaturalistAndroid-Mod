@@ -92,10 +92,10 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.ViewHold
         if (readAt == null) {
             // Unread message
             holder.unreadIndicator.setVisibility(View.VISIBLE);
-            holder.rootView.setBackgroundColor(Color.parseColor("#EAF9DF"));
+            holder.rootView.setBackgroundColor(mContext.getResources().getColor(R.color.unread_message_background));
         } else {
             holder.unreadIndicator.setVisibility(View.GONE);
-            holder.rootView.setBackgroundColor(Color.parseColor("#FFFFFF"));
+            holder.rootView.setBackgroundColor(mContext.getResources().getColor(R.color.surface_ffffff));
         }
 
         boolean isMuted = user != null ? mMutedUsers.contains(user.optInt("id")) : false;

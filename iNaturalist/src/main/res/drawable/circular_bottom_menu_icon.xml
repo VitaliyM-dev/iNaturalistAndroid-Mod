@@ -32,8 +32,8 @@
             <corners android:radius="999dp" />
             <stroke
                 android:width="2dip"
-                android:color="#f1f1f1" />
-            <solid android:color="#ffffff" />
+                android:color="@color/surface_f1f1f1" />
+            <solid android:color="@color/surface_ffffff" />
             <padding
                 android:left="20dp"
                 android:top="20dp"

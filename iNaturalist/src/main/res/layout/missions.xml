@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView android:layout_height="match_parent"
-    android:background="#FFEEEEEE"
+    android:background="@color/surface_eeeeee"
     android:layout_width="match_parent"
     android:fillViewport="true"
     xmlns:android="http://schemas.android.com/apk/res/android">
@@ -13,7 +13,7 @@
                 android:layout_centerInParent="true"
                 android:id="@+id/no_connectivity_container"
                 android:visibility="gone"
-                android:background="#FFEEEEEE"
+                android:background="@color/surface_eeeeee"
                 android:paddingTop="16dp"
                 android:paddingStart="16dp"
                 android:paddingBottom="32dp"
@@ -25,7 +25,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/ic_cloud_off_black_48dp"
-                    android:tint="#929292"
+                    android:tint="@color/content_929292"
                     android:layout_centerInParent="true"
                     android:paddingBottom="20dp"
                     android:importantForAccessibility="no"
@@ -35,7 +35,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/no_connectivity"
-                    android:textColor="#8A000000"
+                    android:textColor="@color/content_8a000000"
                     android:textSize="15sp"
                     android:layout_below="@id/no_connectivity_icon"
                     android:layout_centerHorizontal="true"
@@ -45,7 +45,7 @@
             <RelativeLayout
                 android:layout_centerInParent="true"
                 android:id="@+id/no_recommended_missions"
-                android:background="#FFEEEEEE"
+                android:background="@color/surface_eeeeee"
                 android:paddingTop="16dp"
                 android:paddingStart="16dp"
                 android:paddingBottom="32dp"
@@ -57,7 +57,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/ic_my_location_black_48dp"
-                    android:tint="#929292"
+                    android:tint="@color/content_929292"
                     android:layout_centerInParent="true"
                     android:paddingBottom="40dp"
                     android:importantForAccessibility="no"
@@ -67,7 +67,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/no_recommended_missions"
-                    android:textColor="#8A000000"
+                    android:textColor="@color/content_8a000000"
                     android:textSize="15sp"
                     android:layout_below="@id/no_recommended_missions_icon"
                     android:layout_centerHorizontal="true"
@@ -84,7 +84,7 @@
             <RelativeLayout
                 android:visibility="gone"
                 android:id="@+id/recommended_for_you_container"
-                android:background="#FFEEEEEE"
+                android:background="@color/surface_eeeeee"
                 android:paddingTop="16dp"
                 android:paddingStart="16dp"
                 android:paddingBottom="16dp"
@@ -96,7 +96,7 @@
                     android:layout_alignParentTop="true"
                     android:layout_alignParentStart="true"
                     android:textSize="18sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content" />
 
@@ -148,7 +148,7 @@
             <LinearLayout
                 android:id="@+id/missions_by_category_container"
                 android:visibility="gone"
-                android:background="#ffffff"
+                android:background="@color/surface_ffffff"
                 android:padding="16dp"
                 android:orientation="vertical"
                 android:layout_width="match_parent"

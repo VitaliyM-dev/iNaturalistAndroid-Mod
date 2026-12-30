@@ -337,7 +337,7 @@ public class TaxonSuggestionsActivity extends AppCompatActivity {
         actionBar.hide();
 
         mApp = (INaturalistApp) getApplicationContext();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         mHelper = new ActivityHelper(this);
 
@@ -491,7 +491,7 @@ public class TaxonSuggestionsActivity extends AppCompatActivity {
                         new int[]{android.R.attr.state_checked}
                 },
                 new int[]{
-                        Color.DKGRAY, getResources().getColor(R.color.inatapptheme_color)
+                        getResources().getColor(R.color.content_444444), getResources().getColor(R.color.inatapptheme_color)
                 }
         );
         radioButton.setSupportButtonTintList(colorStateList);

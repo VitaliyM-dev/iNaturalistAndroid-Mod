@@ -23,7 +23,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:elevation="3dp"
-                android:background="#ffffff"
+                android:background="@color/surface_ffffff"
                 android:layout_weight="0" />
 
             <FrameLayout
@@ -102,7 +102,7 @@
                 android:id="@+id/restric_to_map"
                 android:layout_width="fill_parent"
                 android:layout_height="60dp"
-                android:background="#D8D8D8"
+                android:background="@color/surface_d8d8d8"
                 android:paddingTop="5dp"
                 android:paddingBottom="5dp"
                 android:paddingStart="12dp"
@@ -125,7 +125,7 @@
                     android:id="@+id/restricToMapDescription"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#000000"
+                    android:textColor="@color/content_000000"
                     android:text="@string/restricted_to_current_map_area"
                     android:textSize="13sp"
                     android:layout_centerVertical="true"
@@ -248,7 +248,7 @@
             android:layout_width="fill_parent"
             android:layout_height="50dp"
             android:hint="@string/search"
-            android:background="#FFFFFF"
+            android:background="@color/surface_ffffff"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:maxLines="1"
@@ -260,8 +260,8 @@
             android:id="@+id/search_results"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:background="#FFFFFF"
-            android:divider="#CCCCCC"
+            android:background="@color/surface_ffffff"
+            android:divider="@color/surface_cccccc"
             android:dividerHeight="1dip"
             />
     </LinearLayout>

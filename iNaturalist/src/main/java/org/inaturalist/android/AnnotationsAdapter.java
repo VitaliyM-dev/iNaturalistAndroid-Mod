@@ -420,10 +420,10 @@ class AnnotationsAdapter extends ArrayAdapter<String> {
 
                 // Look at the votes of the annotation value - see if the user already voted for/against it
 
-                agreeIcon.setColorFilter(Color.parseColor("#C3C3C3"));
-                disagreeIcon.setColorFilter(Color.parseColor("#C3C3C3"));
-                agreeText.setTextColor(Color.parseColor("#C3C3C3"));
-                disagreeText.setTextColor(Color.parseColor("#C3C3C3"));
+                agreeIcon.setColorFilter(mContext.getResources().getColor(R.color.content_c3c3c3));
+                disagreeIcon.setColorFilter(mContext.getResources().getColor(R.color.content_c3c3c3));
+                agreeText.setTextColor(mContext.getResources().getColor(R.color.content_c3c3c3));
+                disagreeText.setTextColor(mContext.getResources().getColor(R.color.content_c3c3c3));
                 agreeText.setTypeface(null, Typeface.NORMAL);
                 disagreeText.setTypeface(null, Typeface.NORMAL);
 
@@ -445,14 +445,14 @@ class AnnotationsAdapter extends ArrayAdapter<String> {
                     if (mApp.loggedIn() && mApp.currentUserLogin().toLowerCase().equals(voteUser.getString("login").toLowerCase())) {
                         if (vote.getBoolean("vote_flag")) {
                             // Agrees with this
-                            agreeIcon.setColorFilter(Color.parseColor("#808080"));
-                            agreeText.setTextColor(Color.parseColor("#808080"));
+                            agreeIcon.setColorFilter(mContext.getResources().getColor(R.color.content_808080));
+                            agreeText.setTextColor(mContext.getResources().getColor(R.color.content_808080));
                             agreeText.setTypeface(null, Typeface.BOLD);
                             agreeContainer.setTag(new Boolean(true));
                         } else {
                             // Disagrees with this
-                            disagreeIcon.setColorFilter(Color.parseColor("#808080"));
-                            disagreeText.setTextColor(Color.parseColor("#808080"));
+                            disagreeIcon.setColorFilter(mContext.getResources().getColor(R.color.content_808080));
+                            disagreeText.setTextColor(mContext.getResources().getColor(R.color.content_808080));
                             disagreeText.setTypeface(null, Typeface.BOLD);
                             disagreeContainer.setTag(new Boolean(true));
                         }

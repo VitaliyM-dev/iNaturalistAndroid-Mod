@@ -80,7 +80,7 @@ public class UserActivity extends BaseFragmentActivity implements UserActivities
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         mApp = (INaturalistApp)getApplication();
-        mApp.applyLocaleSettings(getBaseContext());
+        mApp.applyLocaleSettings(this);
 
         setContentView(R.layout.user_activity);
 
@@ -112,12 +112,12 @@ public class UserActivity extends BaseFragmentActivity implements UserActivities
         for (int i = 0; i < 2; i++) {
             View view = mTabLayout.getTabAt(i).getCustomView();
             view.findViewById(R.id.bottom_line).setVisibility(View.GONE);
-            ((TextView) view.findViewById(R.id.tab_title)).setTextColor(Color.parseColor("#84000000"));
+            ((TextView) view.findViewById(R.id.tab_title)).setTextColor(getResources().getColor(R.color.content_84000000));
         }
 
         View view = mTabLayout.getTabAt(pos).getCustomView();
         view.findViewById(R.id.bottom_line).setVisibility(View.VISIBLE);
-        ((TextView)view.findViewById(R.id.tab_title)).setTextColor(Color.parseColor("#000000"));
+        ((TextView)view.findViewById(R.id.tab_title)).setTextColor(getResources().getColor(R.color.content_000000));
     }
 
 
