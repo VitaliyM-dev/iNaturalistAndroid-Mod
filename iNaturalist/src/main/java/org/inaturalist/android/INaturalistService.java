@@ -310,6 +310,8 @@ public class INaturalistService extends IntentService {
     public static final String EXPLORE_REFRESH_OBSERVATIONS_RESULT = "explore_refresh_observations_result";
     public static final String OBSERVATION_CHANGED = "observation_changed";
     public static final String OBSERVATION_IDS = "observation_ids";
+    public static final String OBSERVATION_REFRESH_FAILED = "observation_refresh_failed";
+    public static final String IS_AFTER_CHANGE = "is_after_change";
     public static final String EXPLORE_GET_SPECIES_RESULT = "explore_get_species_result";
     public static final String EXPLORE_GET_IDENTIFIERS_RESULT = "explore_get_identifiers_result";
     public static final String EXPLORE_GET_OBSERVERS_RESULT = "explore_get_observers_result";

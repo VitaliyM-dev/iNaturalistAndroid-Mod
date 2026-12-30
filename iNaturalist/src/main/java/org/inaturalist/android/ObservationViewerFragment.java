@@ -185,6 +185,12 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
     private View mRootView;
 
     private ObservationReceiver mObservationReceiver;
+    // An observation result that arrived while this screen was paused - shown once the user returns to it
+    private Runnable mPendingObservationResult;
+    // Whether an ID/comment is being added, meaning any other result won't include it yet
+    private boolean mWaitingForChange = false;
+    // The IDs/comments to go back to, in case they can't be reloaded after adding a new one
+    private ArrayList<BetterJSONObject> mPreviousCommentsIds;
 
     @State(AndroidStateBundlers.BetterJSONListBundler.class) public ArrayList<BetterJSONObject> mFavorites = null;
     @State(AndroidStateBundlers.BetterJSONListBundler.class) public ArrayList<BetterJSONObject> mCommentsIds = null;
@@ -782,6 +788,11 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
         IntentFilter filter5 = new IntentFilter(INaturalistService.ACTION_FOLLOW_OBSERVATION_RESULT);
         BaseFragmentActivity.safeRegisterReceiver(mObservationFollowReceiver, filter5, getActivity());
 
+        if (mPendingObservationResult != null) {
+            Runnable pendingResult = mPendingObservationResult;
+            mPendingObservationResult = null;
+            pendingResult.run();
+        }
     }
 
     @Override
@@ -1598,6 +1609,8 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
                     public void onClick(View v) {
                         String comment = mAddCommentText.getText().toString();
 
+                        waitForChangedObservation();
+
                         // Add the comment
                         Intent serviceIntent = new Intent(INaturalistService.ACTION_ADD_COMMENT, null, getActivity(), INaturalistService.class);
                         serviceIntent.putExtra(INaturalistService.OBSERVATION_ID, mObservation.id);
@@ -1608,10 +1621,6 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
 
                         mCommentsIds = null;
                         refreshActivity();
-
-                        // Refresh the comment/id list
-                        IntentFilter filter = new IntentFilter(INaturalistService.ACTION_OBSERVATION_RESULT + mObservation.id);
-                        BaseFragmentActivity.safeRegisterReceiver(mObservationReceiver, filter, getActivity());
 
                         mAddCommentContainer.setVisibility(View.GONE);
                         mAddCommentBackground.setVisibility(View.GONE);
@@ -1829,6 +1838,16 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
     private void addTab(TabHost tabHost, TabHost.TabSpec tabSpec) {
         tabSpec.setContent(new MyTabFactory(getActivity()));
         tabHost.addTab(tabSpec);
+    }
+
+    // Call before adding an ID/comment, in order to refresh the comment/ID list once it was added
+    private void waitForChangedObservation() {
+        mWaitingForChange = true;
+        if (mCommentsIds != null) mPreviousCommentsIds = mCommentsIds;
+
+        if (mObservationReceiver == null) mObservationReceiver = new ObservationReceiver();
+        IntentFilter filter = new IntentFilter(INaturalistService.ACTION_OBSERVATION_RESULT + mObservation.id);
+        BaseFragmentActivity.safeRegisterReceiver(mObservationReceiver, filter, getActivity());
     }
 
     private void getCommentIdList() {
@@ -3082,22 +3101,48 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
             Logger.tag(TAG).error("ObservationReceiver - OBSERVATION_RESULT");
             if (getActivity() == null) return;
 
-            BaseFragmentActivity.safeUnregisterReceiver(mObservationReceiver, getActivity());
-
-            mLoadingObservation = false;
+            // While an ID/comment is being added, keep waiting for the result that includes it
+            if (intent.getBooleanExtra(INaturalistService.IS_AFTER_CHANGE, false)) mWaitingForChange = false;
+            if (!mWaitingForChange) BaseFragmentActivity.safeUnregisterReceiver(mObservationReceiver, getActivity());
 
             boolean isSharedOnApp = intent.getBooleanExtra(INaturalistService.IS_SHARED_ON_APP, false);
+            boolean failed = intent.getBooleanExtra(INaturalistService.OBSERVATION_REFRESH_FAILED, false);
             Observation observation;
+            String obsJson;
             if (isSharedOnApp) {
                 observation = (Observation) mApp.getServiceResult(INaturalistService.ACTION_OBSERVATION_RESULT + mObservation.id);
+                obsJson = (String) mApp.getServiceResult(INaturalistService.OBSERVATION_JSON_RESULT + mObservation.id);
             } else {
                 observation = (Observation) intent.getSerializableExtra(INaturalistService.OBSERVATION_RESULT);
+                obsJson = intent.getStringExtra(INaturalistService.OBSERVATION_JSON_RESULT);
             }
 
+            if (mWaitingForChange && (observation == null)) return;
+
+            if (isResumed()) {
+                showResult(observation, obsJson, failed);
+            } else {
+                mPendingObservationResult = () -> showResult(observation, obsJson, failed);
+            }
+        }
+
+        private void showResult(Observation observation, String obsJson, boolean failed) {
+            mLoadingObservation = false;
 
             if (mObservation == null) {
                 reloadObservation(null, false);
                 mObsJson = null;
+            }
+
+            if (failed) {
+                // Couldn't reload the observation - go back to what was shown before
+                if (mCommentsIds == null) mCommentsIds = mPreviousCommentsIds != null ? mPreviousCommentsIds : new ArrayList<>();
+                if (mFavorites == null) mFavorites = new ArrayList<>();
+                mPreviousCommentsIds = null;
+                refreshActivity();
+                refreshFavorites();
+                Toast.makeText(getActivity(), R.string.couldnt_refresh_activity, Toast.LENGTH_LONG).show();
+                return;
             }
 
 	        if (observation == null) {
@@ -3112,13 +3157,6 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
             if (!observation.id.equals(mObservation.id)) {
                 Logger.tag(TAG).error(String.format("ObservationReceiver: Got old observation result for id %d, while current observation is %d", observation.id, mObservation.id));
                 return;
-            }
-
-            String obsJson;
-            if (isSharedOnApp) {
-                obsJson = (String) mApp.getServiceResult(INaturalistService.OBSERVATION_JSON_RESULT + mObservation.id);
-            } else {
-                obsJson = intent.getStringExtra(INaturalistService.OBSERVATION_JSON_RESULT);
             }
 
             if ((!mReadOnly) && (mObservation != null) && (mUri != null)) {
@@ -3591,6 +3629,9 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
     			checkForTaxonDisagreement(taxonId, taxonName, speciesGuess, new onDisagreement() {
                     @Override
                     public void onDisagreement(boolean disagreement) {
+                        mReloadTaxon = true;
+                        waitForChangedObservation();
+
                         Intent serviceIntent = new Intent(INaturalistService.ACTION_ADD_IDENTIFICATION, null, getActivity(), INaturalistService.class);
                         serviceIntent.putExtra(INaturalistService.OBSERVATION_ID, mObservation.id);
                         serviceIntent.putExtra(INaturalistService.TAXON_ID, taxonId);
@@ -3613,13 +3654,6 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
                         // Show a loading progress until the new comments/IDs are loaded
                         mCommentsIds = null;
                         refreshActivity();
-
-                        // Refresh the comment/id list
-                        mReloadTaxon = true;
-                        if (mObservationReceiver == null) mObservationReceiver = new ObservationReceiver();
-                        IntentFilter filter = new IntentFilter(INaturalistService.ACTION_OBSERVATION_RESULT + mObservation.id);
-                        BaseFragmentActivity.safeRegisterReceiver(mObservationReceiver, filter, getActivity());
-
                     }
                 });
 
@@ -3808,10 +3842,19 @@ public class ObservationViewerFragment extends Fragment implements AnnotationsAd
 
 
     @Override
+    public void onDestroyView() {
+        // Unlike the other receivers, this one stays registered while paused. Otherwise, a result that arrives at that
+        // time would be lost and the IDs/comments will never finish loading.
+        BaseFragmentActivity.safeUnregisterReceiver(mObservationReceiver, getActivity());
+        mPendingObservationResult = null;
+
+        super.onDestroyView();
+    }
+
+    @Override
     public void onPause() {
         super.onPause();
 
-        BaseFragmentActivity.safeUnregisterReceiver(mObservationReceiver, getActivity());
         BaseFragmentActivity.safeUnregisterReceiver(mAttributesReceiver, getActivity());
         BaseFragmentActivity.safeUnregisterReceiver(mChangeAttributesReceiver, getActivity());
         BaseFragmentActivity.safeUnregisterReceiver(mDownloadObservationReceiver, getActivity());

@@ -32,6 +32,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.util.Pair;
 import android.widget.Toast;
@@ -117,7 +118,15 @@ public class INaturalistServiceImplementation {
             ACTION_AGREE_DATA_QUALITY, ACTION_DISAGREE_DATA_QUALITY, ACTION_DELETE_DATA_QUALITY_VOTE,
             ACTION_ID_CAN_BE_IMPROVED_VOTE, ACTION_ID_CANNOT_BE_IMPROVED_VOTE, ACTION_DELETE_ID_CAN_BE_IMPROVED_VOTE));
 
+    // Actions that a screen waits on for an ACTION_OBSERVATION_RESULT reply - it keeps showing a loading indicator until
+    // it gets one, so there must always be a reply (even when the action has failed)
+    private static final Set<String> OBSERVATION_RESULT_ACTIONS = new HashSet<>(Arrays.asList(
+            ACTION_ADD_IDENTIFICATION, ACTION_AGREE_ID, ACTION_UPDATE_ID, ACTION_REMOVE_ID, ACTION_RESTORE_ID,
+            ACTION_ADD_COMMENT, ACTION_UPDATE_COMMENT, ACTION_DELETE_COMMENT, ACTION_GET_OBSERVATION));
+
     private static final long[] ADD_ID_RETRY_DELAYS_MS = { 5000, 15000 };
+    private static final long[] REFRESH_OBSERVATION_RETRY_DELAYS_MS = { 3000, 10000 };
+    private static final long MAX_REFRESH_OBSERVATION_TIME_MS = 30000;
 
     // Shared by all requests, since every client keeps its own connections and threads alive for minutes after its last use
     private static final OkHttpClient sHttpClient = new OkHttpClient.Builder()
@@ -141,7 +150,9 @@ public class INaturalistServiceImplementation {
     private boolean mIsSyncing;
     private boolean mIsClearingOldPhotosCache;
 
-    private long mLastConnectionTest = 0;
+    private static volatile long sLastConnectionTest = 0;
+
+    private boolean mObservationResultSent = false;
 
     private GoogleApiClient mLocationClient;
 
@@ -320,16 +331,7 @@ public class INaturalistServiceImplementation {
                 addIdentification(observationId, taxonId, null, disagreement, false);
 
                 // Reload the observation at the end (need to refresh comment/ID list)
-                JSONObject observationJson = getObservationJson(observationId, false, false);
-
-                Intent reply = new Intent(ACTION_OBSERVATION_RESULT + observationId);
-                if (observationJson != null) {
-                    Observation observation = new Observation(new BetterJSONObject(observationJson));
-                    reply.putExtra(OBSERVATION_RESULT, observation);
-                    reply.putExtra(OBSERVATION_JSON_RESULT, observationJson.toString());
-                    LocalBroadcastManager.getInstance(mContext).sendBroadcast(reply);
-                }
-
+                replyWithChangedObservation(observationId);
 
             } else if (action.equals(ACTION_RESTORE_ID)) {
                 int observationId = intent.getIntExtra(OBSERVATION_ID, 0);
@@ -337,17 +339,7 @@ public class INaturalistServiceImplementation {
                 restoreIdentification(identificationId);
 
                 // Reload the observation at the end (need to refresh comment/ID list)
-                JSONObject observationJson = getObservationJson(observationId, false, false);
-
-                Intent reply = new Intent(ACTION_OBSERVATION_RESULT + observationId);
-
-                if (observationJson != null) {
-                    Observation observation = new Observation(new BetterJSONObject(observationJson));
-                    reply.putExtra(OBSERVATION_RESULT, observation);
-                    reply.putExtra(OBSERVATION_JSON_RESULT, observationJson.toString());
-                    LocalBroadcastManager.getInstance(mContext).sendBroadcast(reply);
-                }
-
+                replyWithChangedObservation(observationId);
 
             } else if (action.equals(ACTION_UPDATE_ID)) {
                 int observationId = intent.getIntExtra(OBSERVATION_ID, 0);
@@ -357,17 +349,7 @@ public class INaturalistServiceImplementation {
                 updateIdentification(observationId, identificationId, taxonId, body);
 
                 // Reload the observation at the end (need to refresh comment/ID list)
-                JSONObject observationJson = getObservationJson(observationId, false, false);
-
-                Intent reply = new Intent(ACTION_OBSERVATION_RESULT + observationId);
-
-                if (observationJson != null) {
-                    Observation observation = new Observation(new BetterJSONObject(observationJson));
-                    reply.putExtra(OBSERVATION_RESULT, observation);
-                    reply.putExtra(OBSERVATION_JSON_RESULT, observationJson.toString());
-                    LocalBroadcastManager.getInstance(mContext).sendBroadcast(reply);
-                }
-
+                replyWithChangedObservation(observationId);
 
             } else if (action.equals(ACTION_REMOVE_ID)) {
                 int id = intent.getIntExtra(IDENTIFICATION_ID, 0);
@@ -375,16 +357,7 @@ public class INaturalistServiceImplementation {
                 removeIdentification(id);
 
                 // Reload the observation at the end (need to refresh comment/ID list)
-                JSONObject observationJson = getObservationJson(observationId, false, false);
-
-                Intent reply = new Intent(ACTION_OBSERVATION_RESULT + observationId);
-
-                if (observationJson != null) {
-                    Observation observation = new Observation(new BetterJSONObject(observationJson));
-                    reply.putExtra(OBSERVATION_RESULT, observation);
-                    reply.putExtra(OBSERVATION_JSON_RESULT, observationJson.toString());
-                    LocalBroadcastManager.getInstance(mContext).sendBroadcast(reply);
-                }
+                replyWithChangedObservation(observationId);
 
             } else if (action.equals(ACTION_ADD_FAVORITE)) {
                 int observationId = intent.getIntExtra(OBSERVATION_ID, 0);
@@ -419,16 +392,7 @@ public class INaturalistServiceImplementation {
                 }
 
                 // Reload the observation at the end (need to refresh comment/ID list)
-                JSONObject observationJson = getObservationJson(observationId, false, false);
-
-                if (observationJson != null) {
-                    Observation observation = new Observation(new BetterJSONObject(observationJson));
-
-                    Intent reply = new Intent(ACTION_OBSERVATION_RESULT + observationId);
-                    reply.putExtra(OBSERVATION_RESULT, observation);
-                    reply.putExtra(OBSERVATION_JSON_RESULT, observationJson.toString());
-                    LocalBroadcastManager.getInstance(mContext).sendBroadcast(reply);
-                }
+                replyWithChangedObservation(observationId);
 
             } else if (action.equals(ACTION_ADD_PROJECT_FIELD)) {
                 int fieldId = intent.getIntExtra(FIELD_ID, 0);
@@ -1098,20 +1062,7 @@ public class INaturalistServiceImplementation {
                 }
 
                 // Reload the observation at the end (need to refresh comment/ID list)
-                JSONObject observationJson = getObservationJson(observationId, false, false);
-
-                Intent reply = new Intent(ACTION_OBSERVATION_RESULT + observationId);
-
-                if (observationJson == null) {
-                    reply.putExtra(OBSERVATION_RESULT, (Serializable)null);
-                    reply.putExtra(OBSERVATION_JSON_RESULT, (String)null);
-                } else {
-                    Observation observation = new Observation(new BetterJSONObject(observationJson));
-
-                    reply.putExtra(OBSERVATION_RESULT, observation);
-                    reply.putExtra(OBSERVATION_JSON_RESULT, observation != null ? observationJson.toString() : null);
-                }
-                LocalBroadcastManager.getInstance(mContext).sendBroadcast(reply);
+                replyWithChangedObservation(observationId);
 
             } else if (action.equals(ACTION_UPDATE_COMMENT)) {
                 int observationId = intent.getIntExtra(OBSERVATION_ID, 0);
@@ -1120,16 +1071,7 @@ public class INaturalistServiceImplementation {
                 updateComment(commentId, observationId, body);
 
                 // Reload the observation at the end (need to refresh comment/ID list)
-                JSONObject observationJson = getObservationJson(observationId, false, false);
-
-                if (observationJson != null) {
-                    Observation observation = new Observation(new BetterJSONObject(observationJson));
-
-                    Intent reply = new Intent(ACTION_OBSERVATION_RESULT + observationId);
-                    reply.putExtra(OBSERVATION_RESULT, observation);
-                    reply.putExtra(OBSERVATION_JSON_RESULT, observationJson.toString());
-                    LocalBroadcastManager.getInstance(mContext).sendBroadcast(reply);
-                }
+                replyWithChangedObservation(observationId);
 
             } else if (action.equals(ACTION_DELETE_COMMENT)) {
                 int observationId = intent.getIntExtra(OBSERVATION_ID, 0);
@@ -1137,16 +1079,7 @@ public class INaturalistServiceImplementation {
                 deleteComment(commentId);
 
                 // Reload the observation at the end (need to refresh comment/ID list)
-                JSONObject observationJson = getObservationJson(observationId, false, false);
-
-                if (observationJson != null) {
-                    Observation observation = new Observation(new BetterJSONObject(observationJson));
-
-                    Intent reply = new Intent(ACTION_OBSERVATION_RESULT + observationId);
-                    reply.putExtra(OBSERVATION_RESULT, observation);
-                    reply.putExtra(OBSERVATION_JSON_RESULT, observationJson.toString());
-                    LocalBroadcastManager.getInstance(mContext).sendBroadcast(reply);
-                }
+                replyWithChangedObservation(observationId);
 
             } else if (action.equals(ACTION_GUIDE_XML)) {
                 int guideId = intent.getIntExtra(ACTION_GUIDE_ID, 0);
@@ -1535,6 +1468,7 @@ public class INaturalistServiceImplementation {
 
                 mApp.setObservationResult(id, observation, jsonString);
                 reply.putExtra(IS_SHARED_ON_APP, true);
+                mObservationResultSent = true;
                 LocalBroadcastManager.getInstance(mContext).sendBroadcast(reply);
 
 
@@ -1628,6 +1562,11 @@ public class INaturalistServiceImplementation {
             mApp.setObservationIdBeingSynced(INaturalistApp.NO_OBSERVATION);
         } finally {
             mApp.setObservationIdBeingSynced(INaturalistApp.NO_OBSERVATION);
+
+            if (OBSERVATION_RESULT_ACTIONS.contains(action) && !mObservationResultSent) {
+                // Something went wrong along the way (e.g. an authentication error)
+                sendChangedObservation(intent.getIntExtra(OBSERVATION_ID, 0), null, !action.equals(ACTION_GET_OBSERVATION));
+            }
 
             if (OBSERVATION_CHANGING_ACTIONS.contains(action)) {
                 int changedObservationId = intent.getIntExtra(OBSERVATION_ID, 0);
@@ -3661,6 +3600,39 @@ public class INaturalistServiceImplementation {
         }
 
         return true;
+    }
+
+    // Reloads an observation after the user has changed it (e.g. added an ID), and sends it to the screen waiting for it
+    private void replyWithChangedObservation(int observationId) throws AuthenticationException {
+        long startTime = SystemClock.elapsedRealtime();
+        JSONObject observationJson = getObservationJson(observationId, false, false);
+
+        for (long delay : REFRESH_OBSERVATION_RETRY_DELAYS_MS) {
+            // Usually it's because of a temporary network issue, or since we've sent too many requests
+            if ((observationJson != null) || (SystemClock.elapsedRealtime() - startTime + delay > MAX_REFRESH_OBSERVATION_TIME_MS)) break;
+
+            Logger.tag(TAG).error("Could not reload observation " + observationId + " - status " + mLastStatusCode);
+            SystemClock.sleep(delay);
+            observationJson = getObservationJson(observationId, false, false);
+        }
+
+        sendChangedObservation(observationId, observationJson, true);
+    }
+
+    // observationJson is null if the observation couldn't be loaded
+    private void sendChangedObservation(int observationId, JSONObject observationJson, boolean isAfterChange) {
+        Intent reply = new Intent(ACTION_OBSERVATION_RESULT + observationId);
+        reply.putExtra(IS_AFTER_CHANGE, isAfterChange);
+
+        if (observationJson != null) {
+            reply.putExtra(OBSERVATION_RESULT, new Observation(new BetterJSONObject(observationJson)));
+            reply.putExtra(OBSERVATION_JSON_RESULT, observationJson.toString());
+        } else {
+            reply.putExtra(OBSERVATION_REFRESH_FAILED, true);
+        }
+
+        mObservationResultSent = true;
+        LocalBroadcastManager.getInstance(mContext).sendBroadcast(reply);
     }
 
     private JSONObject getObservationJson(int id, boolean authenticated, boolean includeNewProjects) throws AuthenticationException {
@@ -6301,7 +6273,8 @@ public class INaturalistServiceImplementation {
             Logger.tag(TAG).error(e);
 
             // Test out the Internet connection in multiple ways (helps pin-pointing issue)
-            performConnectivityTest();
+            // (in the background, since it could take more than a minute and the user is waiting for this request)
+            new Thread(this::performConnectivityTest).start();
         }
 
         return null;
@@ -6311,11 +6284,11 @@ public class INaturalistServiceImplementation {
         long currentTime = System.currentTimeMillis();
 
         // Perform connectivity test once every 5 minutes at most
-        if (currentTime - mLastConnectionTest < 5 * 60 * 1000) {
+        if (currentTime - sLastConnectionTest < 5 * 60 * 1000) {
             return;
         }
 
-        mLastConnectionTest = currentTime;
+        sLastConnectionTest = currentTime;
 
         Logger.tag(TAG).info("Performing connectivity test");
 
