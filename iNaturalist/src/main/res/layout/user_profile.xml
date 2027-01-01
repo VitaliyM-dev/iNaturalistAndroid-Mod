@@ -52,7 +52,7 @@
                 app:layout_collapseMode="pin"
                 android:fitsSystemWindows="false"
                 android:paddingEnd="60dp"
-                app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+                app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight" />
 
             <ImageView
                 android:id="@+id/send_message"

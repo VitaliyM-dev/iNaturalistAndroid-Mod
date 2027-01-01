@@ -38,11 +38,21 @@
 
   <style name="iNatAppTheme" parent="@style/_iNatAppTheme"/>
 
+    <!-- Same as the default bottom sheet dialog theme (Theme.Design.Light.BottomSheetDialog), which is
+         always light, except that it follows the light/dark theme of the app -->
+    <style name="iNatBottomSheetDialog" parent="Theme.AppCompat.DayNight.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Design.BottomSheetDialog</item>
+        <item name="android:colorBackground">@color/surface_ffffff</item>
+        <item name="bottomSheetStyle">@style/Widget.Design.BottomSheet.Modal</item>
+    </style>
+
     <style name="_iNatAppTheme" parent="Theme.MaterialComponents.DayNight.Bridge">
         <item name="android:windowBackground">@color/window_background</item>
         <item name="android:colorBackground">@color/window_background</item>
         <item name="colorBackgroundFloating">@color/surface_ffffff</item>
         <item name="android:colorBackgroundFloating">@color/surface_ffffff</item>
+        <item name="bottomSheetDialogTheme">@style/iNatBottomSheetDialog</item>
 
         <!--<item name="switchStyle">@style/Widget.Holo.Light.CompoundButton.Switch</item>-->
         <!-- <item name="android:typeface">monospace</item> -->
